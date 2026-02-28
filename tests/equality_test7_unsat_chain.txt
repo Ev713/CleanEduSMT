@@ -1,0 +1,5 @@
+// Test 7: Long equality chain - UNSAT
+// x1=x2 AND x2=x3 AND x3=x4 AND x4=x5 AND NOT(x1=x5)
+// This should be UNSATISFIABLE (transitivity through chain)
+
+(and (= x1 x2) (and (= x2 x3) (and (= x3 x4) (and (= x4 x5) (not (= x1 x5))))))

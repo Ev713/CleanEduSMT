@@ -1,0 +1,5 @@
+// Test 4: Disjoint sets SAT
+// x1=x2 AND x3=x4 AND NOT(x1=x3)
+// This should be SATISFIABLE (two separate equivalence classes)
+
+(and (= x1 x2) (and (= x3 x4) (not (= x1 x3))))

@@ -1,0 +1,5 @@
+// Test 5: OR with equalities - SAT
+// (x1=x2 OR x3=x4) AND NOT(x1=x2)
+// This should be SATISFIABLE (x3=x4 must be true)
+
+(and (or (= x1 x2) (= x3 x4)) (not (= x1 x2)))

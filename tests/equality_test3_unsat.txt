@@ -1,0 +1,5 @@
+// Test 3: Disjoint sets UNSAT
+// x1=x2 AND x3=x4 AND NOT(x1=x2)
+// This should be UNSATISFIABLE (contradiction on x1=x2)
+
+(and (= x1 x2) (and (= x3 x4) (not (= x1 x2))))
