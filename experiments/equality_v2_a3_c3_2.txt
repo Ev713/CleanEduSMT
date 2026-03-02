@@ -1,0 +1,7 @@
+// Equality Theory Test Problem
+// Variables: 2
+// Atoms: 3
+// Clauses: 3
+// Instance: 2
+
+(and (= x2 x1) (or (= x1 x2) (= x2 x1)) (= x2 x1))

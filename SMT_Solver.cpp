@@ -82,24 +82,41 @@ SMT_Solver::ParsedFormula SMT_Solver::parseExpression(const std::string& str, si
     
     // Parse arguments based on operator
     if (formula.op == "and" || formula.op == "or") {
-        // Binary boolean operator - expect 2 formula arguments
+        // Boolean operators - recursively parse all subformulas until closing paren
         formula.is_theory_atom = false;
-        formula.subformulas.push_back(parseExpression(str, pos));
-        formula.subformulas.push_back(parseExpression(str, pos));
+        std::string peek;
+        while (true) {
+            // Peek at next token
+            size_t saved_pos = pos;
+            peek = nextToken(str, pos);
+            if (peek == ")") {
+                // End of operator arguments
+                pos = saved_pos; // restore position, closing paren handled below
+                break;
+            }
+            pos = saved_pos; // restore position for parseExpression
+            formula.subformulas.push_back(parseExpression(str, pos));
+        }
     }
     else if (formula.op == "not") {
         // Unary boolean operator - expect 1 formula argument
         formula.is_theory_atom = false;
         formula.subformulas.push_back(parseExpression(str, pos));
     }
-    else if (formula.op == "=") {
-        // Theory atom - expect 2 term arguments
-        formula.is_theory_atom = true;
-        formula.args.push_back(nextToken(str, pos));
-        formula.args.push_back(nextToken(str, pos));
-    }
     else {
-        std::cerr << "Error: Unknown operator '" << formula.op << "'" << std::endl;
+        // Everything else is a theory atom - read all tokens until closing paren
+        formula.is_theory_atom = true;
+        formula.args.push_back(formula.op); // First token is part of the atom
+        std::string token;
+        while (true) {
+            size_t saved_pos = pos;
+            token = nextToken(str, pos);
+            if (token == ")") {
+                pos = saved_pos; // restore position, closing paren handled below
+                break;
+            }
+            formula.args.push_back(token);
+        }
     }
     
     token = nextToken(str, pos);
@@ -111,47 +128,152 @@ SMT_Solver::ParsedFormula SMT_Solver::parseExpression(const std::string& str, si
 }
 
 /**
- * Convert parsed formula to CNF and register theory atoms
+ * Helper: convert formula to string for atom caching
  */
-void SMT_Solver::processFormula(const ParsedFormula& formula, std::vector<Clause>& cnf_clauses) {
+std::string SMT_Solver::formulaToAtomString(const ParsedFormula& formula) const {
     if (formula.is_theory_atom) {
-        // This is a theory atom (e.g., "x1=x2")
-        // Create a boolean variable for it
-        std::string atom_str = formula.args[0] + "=" + formula.args[1];
-        
-        // Register with theory
-        TheoryAtom atom = theory_engine->parseAtom(atom_str, next_var_id);
-        atom_map[next_var_id] = atom.formula;
-        
-        next_var_id++;
+        // Join all tokens with spaces
+        std::string result;
+        for (size_t i = 0; i < formula.args.size(); i++) {
+            if (i > 0) result += " ";
+            result += formula.args[i];
+        }
+        return result;
     }
-    else {
-        // Boolean operator - process recursively
-        if (formula.op == "and") {
-            processFormula(formula.subformulas[0], cnf_clauses);
-            processFormula(formula.subformulas[1], cnf_clauses);
+    return "";
+}
+
+/**
+ * Tseitin encoding: convert formula tree to CNF
+ * 
+ * The algorithm works bottom-up:
+ * 1. For theory atoms (leaves), allocate a fresh variable (or reuse from cache)
+ * 2. For boolean operators, recurse on children, allocate a fresh variable,
+ *    and add clauses that enforce the equivalence between the fresh variable
+ *    and the operator applied to its children.
+ * 
+ * Returns the literal representing this (sub)formula.
+ */
+Literal SMT_Solver::tseitin(const ParsedFormula& formula) {
+    // Case 1: Theory atom (leaf node)
+    if (formula.is_theory_atom) {
+        std::string atom_str = formulaToAtomString(formula);
+        
+        // Check cache: if we've seen this atom before, reuse its variable
+        if (atom_cache.find(atom_str) != atom_cache.end()) {
+            int var_id = atom_cache[atom_str];
+            return Literal{var_id, true};  // positive literal
         }
-        else if (formula.op == "or") {
-            // For now, simplified - full CNF conversion is more complex
-            processFormula(formula.subformulas[0], cnf_clauses);
-            processFormula(formula.subformulas[1], cnf_clauses);
-        }
-        else if (formula.op == "not") {
-            processFormula(formula.subformulas[0], cnf_clauses);
-        }
+        
+        // Fresh variable for this atom
+        int p = next_var_id++;
+        atom_cache[atom_str] = p;
+        atom_map[p] = atom_str;
+        
+        // Register with theory solver
+        theory_engine->parseAtom(atom_str, p);
+        
+        return Literal{p, true};
     }
+    
+    // Case 2: NOT operator
+    if (formula.op == "not") {
+        Literal c = tseitin(formula.subformulas[0]);  // recurse on child
+        int p = next_var_id++;
+        
+        // Encode p ↔ ¬c
+        // Forward: p → ¬c means (¬p ∨ ¬c)
+        sat_engine.addClause({!Literal{p, true}, !c});
+        // Backward: ¬c → p means (c ∨ p)
+        sat_engine.addClause({c, Literal{p, true}});
+        
+        return Literal{p, true};
+    }
+    
+    // Case 3: AND operator
+    if (formula.op == "and") {
+        std::vector<Literal> children;
+        for (const auto& subformula : formula.subformulas) {
+            children.push_back(tseitin(subformula));
+        }
+        
+        int p = next_var_id++;
+        
+        // Encode p ↔ (c1 ∧ c2 ∧ ... ∧ cn)
+        // Forward: p → ci for each child (¬p ∨ ci)
+        for (const auto& ci : children) {
+            sat_engine.addClause({!Literal{p, true}, ci});
+        }
+        
+        // Backward: (c1 ∧ c2 ∧ ... ∧ cn) → p means (p ∨ ¬c1 ∨ ¬c2 ∨ ... ∨ ¬cn)
+        Clause backward_clause;
+        backward_clause.push_back(Literal{p, true});
+        for (const auto& ci : children) {
+            backward_clause.push_back(!ci);
+        }
+        sat_engine.addClause(backward_clause);
+        
+        return Literal{p, true};
+    }
+    
+    // Case 4: OR operator
+    if (formula.op == "or") {
+        std::vector<Literal> children;
+        for (const auto& subformula : formula.subformulas) {
+            children.push_back(tseitin(subformula));
+        }
+        
+        int p = next_var_id++;
+        
+        // Encode p ↔ (c1 ∨ c2 ∨ ... ∨ cn)
+        // Forward: ci → p for each child (¬ci ∨ p)
+        for (const auto& ci : children) {
+            sat_engine.addClause({!ci, Literal{p, true}});
+        }
+        
+        // Backward: p → (c1 ∨ c2 ∨ ... ∨ cn) means (¬p ∨ c1 ∨ c2 ∨ ... ∨ cn)
+        Clause backward_clause;
+        backward_clause.push_back(!Literal{p, true});
+        for (const auto& ci : children) {
+            backward_clause.push_back(ci);
+        }
+        sat_engine.addClause(backward_clause);
+        
+        return Literal{p, true};
+    }
+    
+    // Unknown operator
+    std::cerr << "Error: Unknown operator in Tseitin encoding: " << formula.op << std::endl;
+    return Literal{-1, true};
 }
 
 void SMT_Solver::initialize(const std::string& input) {
+    // Reset state
+    atom_map.clear();
+    atom_cache.clear();
+    next_var_id = 1;
+    
     std::string cleaned = preprocessInput(input);
     size_t pos = 0;
     ParsedFormula formula = parseExpression(cleaned, pos);
     
-    std::vector<Clause> cnf_clauses;
-    processFormula(formula, cnf_clauses);
+    // Important: Set the number of variables BEFORE using Tseitin encoding
+    // We'll update this as we allocate more variables
+    sat_engine.setNumVars(1);  // Start with at least 1 variable
     
-    // TODO: Actually convert to CNF and add to SAT solver
-    // For now we just parse and register atoms
+    // Use Tseitin encoding to convert to CNF
+    Literal root = tseitin(formula);
+    
+    // Now that all variables are allocated, update SAT solver
+    sat_engine.setNumVars(next_var_id - 1);
+    
+    // Add unit clause asserting the root must be true
+    sat_engine.addClause({root});
+    
+    std::cout << "[SMT_Solver] Tseitin encoding complete:" << std::endl;
+    std::cout << "  Total variables allocated: " << (next_var_id - 1) << std::endl;
+    std::cout << "  Root variable: " << root.var_id << " (must be " << (root.is_pos ? "true" : "false") << ")" << std::endl;
+    std::cout << "  Theory atoms registered: " << atom_map.size() << std::endl;
 }
 
 bool SMT_Solver::readFromFile(const std::string& filename) {
@@ -169,52 +291,18 @@ bool SMT_Solver::readFromFile(const std::string& filename) {
     return true;
 }
 
-std::string SMT_Solver::formulaToString(const ParsedFormula& formula, int indent) const {
-    std::string result;
-    std::string indentStr(indent * 2, ' ');
-    
-    result += indentStr + "Formula:\n";
-    result += indentStr + "  Operator: " + formula.op + "\n";
-    result += indentStr + "  Is Theory Atom: " + std::string(formula.is_theory_atom ? "yes" : "no") + "\n";
-    
-    if (formula.is_theory_atom) {
-        result += indentStr + "  Args: ";
-        for (const auto& arg : formula.args) {
-            result += arg + " ";
-        }
-        result += "\n";
-    } else {
-        result += indentStr + "  Subformulas:\n";
-        for (const auto& sub : formula.subformulas) {
-            result += formulaToString(sub, indent + 1);
-        }
-    }
-    
-    return result;
-}
-
-void SMT_Solver::parseAndPrint(const std::string& input) {
-    std::string cleaned = preprocessInput(input);
-    std::cout << "Cleaned input: " << cleaned << std::endl << std::endl;
-    
-    size_t pos = 0;
-    ParsedFormula formula = parseExpression(cleaned, pos);
-    
-    std::cout << "Parsed formula structure:" << std::endl;
-    std::cout << formulaToString(formula, 0) << std::endl;
-    
-    // Process and show registered atoms
-    std::vector<Clause> cnf_clauses;
-    processFormula(formula, cnf_clauses);
-    
-    std::cout << "Registered theory atoms:" << std::endl;
-    for (const auto& pair : atom_map) {
-        std::cout << "  Variable " << pair.first << " -> " << pair.second << std::endl;
-    }
-}
-
 SolverResult SMT_Solver::solve() {
+    int iteration = 0;
     while (true) {
+        iteration++;
+        if (iteration > 10) {
+            std::cerr << "[SMT_Solver] Loop iteration " << iteration << std::endl;
+        }
+        if (iteration > 100) {
+            std::cerr << "[SMT_Solver] ERROR: Too many iterations, likely infinite loop!" << std::endl;
+            return SolverResult::UNKNOWN;
+        }
+        
         // Line 4 in Algorithm 3.3.1: Get assignment from SAT solver [cite: 187, 230]
         SolverResult res = sat_engine.solve();
         
@@ -224,16 +312,47 @@ SolverResult SMT_Solver::solve() {
 
         // Line 7: DEDUCTION checks if Th(alpha) is satisfiable [cite: 193, 230]
         Assignment alpha = sat_engine.getAssignment();
+        
+        if (iteration > 10) {
+            std::cerr << "[SMT_Solver] SAT assignment: ";
+            for (const auto& lit : alpha) {
+                std::cerr << "var" << lit.var_id << (lit.is_pos ? "=T " : "=F ");
+            }
+            std::cerr << std::endl;
+        }
+        
         theory_engine->reset();
+        
+        // Only pass theory atoms to the theory solver, not structural variables
         for (auto& lit : alpha) {
-            theory_engine->addLiteral(lit);
+            if (atom_map.find(lit.var_id) != atom_map.end()) {
+                theory_engine->addLiteral(lit);
+            }
         }
 
-        if (theory_engine->check() == SolverResult::SATISFIABLE) {
+        SolverResult theory_result = theory_engine->check();
+        
+        if (theory_result == SolverResult::SATISFIABLE) {
             return SolverResult::SATISFIABLE; // [cite: 194]
+        } else if (theory_result == SolverResult::UNKNOWN) {
+            return SolverResult::UNKNOWN;
         } else {
             // Line 9: Conflict found, add blocking clause e(t) to B [cite: 194, 230]
             std::vector<Literal> conflict = theory_engine->explain();
+            
+            if (conflict.empty()) {
+                std::cerr << "[SMT_Solver] ERROR: Theory returned UNSAT but conflict is empty!" << std::endl;
+                return SolverResult::UNSATISFIABLE;
+            }
+            
+            if (iteration > 10) {
+                std::cerr << "[SMT_Solver] Theory conflict, size=" << conflict.size() << ": ";
+                for (const auto& c : conflict) {
+                    std::cerr << "var" << c.var_id << (c.is_pos ? "=T " : "=F ");
+                }
+                std::cerr << std::endl;
+            }
+            
             Clause blocking_clause;
             for (auto& lit : conflict) {
                 blocking_clause.push_back(!lit); // Negate to block the assignment [cite: 199]
@@ -241,52 +360,4 @@ SolverResult SMT_Solver::solve() {
             sat_engine.addClause(blocking_clause);
         }
     }
-}
-
-std::string SMT_Solver::generateRandomFormula(const std::vector<std::string>& bool_vars, const std::vector<std::string>& theory_vars, int num_clauses, int max_clause_size, int num_theory_atoms, unsigned int seed) {
-    if (bool_vars.empty() && theory_vars.empty()) {
-        return "";
-    }
-    
-    std::mt19937 rng(seed == 0 ? std::time(nullptr) : seed);
-    
-    // Generate boolean part using SAT_Solver's method if available
-    std::string boolean_part = "";
-    if (!bool_vars.empty() && num_clauses > 0) {
-        // Create simple boolean clauses
-        boolean_part = "(and";
-        std::uniform_int_distribution<int> var_dist(0, bool_vars.size() - 1);
-        std::uniform_int_distribution<int> size_dist(1, max_clause_size);
-        std::uniform_int_distribution<int> neg_dist(0, 1);
-        
-        for (int i = 0; i < num_clauses; ++i) {
-            int clause_size = size_dist(rng);
-            boolean_part += " (or";
-            for (int j = 0; j < clause_size; ++j) {
-                std::string var = bool_vars[var_dist(rng)];
-                if (neg_dist(rng) == 1) {
-                    boolean_part += " (not " + var + ")";
-                } else {
-                    boolean_part += " " + var;
-                }
-            }
-            boolean_part += ")";
-        }
-        boolean_part += ")";
-    }
-    
-    // Generate theory part - this would need to call the specific theory's generator
-    // For now, just return the boolean part or indicate theory atoms are needed
-    if (num_theory_atoms > 0 && !theory_vars.empty()) {
-        // This is a placeholder - in practice, you'd call the specific theory's generator
-        std::string combined = "(and";
-        if (!boolean_part.empty() && boolean_part != "(and)") {
-            combined += " " + boolean_part;
-        }
-        // Add theory atoms here based on the specific theory type
-        combined += ")";
-        return combined;
-    }
-    
-    return boolean_part;
 }

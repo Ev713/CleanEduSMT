@@ -1,0 +1,7 @@
+// String Theory Test Problem
+// Variables: 4
+// Atoms: 5
+// Clauses: 7
+// Instance: 5
+
+(and (or (= x3 + "" + "epg" x1 + x4) (not (= x2 x4 + x4))) (or (= x3 x3) (= x3 x3)) (or (not (= x3 x3)) (not (= x3 + "" + "epg" x1 + x4)) (not (= x1 + "" + "o" x4))) (not (= x3 x3)) (= x2 x4 + x4) (or (not (= x1 + "" + "o" x4)) (= x2 x4 + x4) (= x3 + "" + "epg" x1 + x4)) (= x2 x4 + x4))

@@ -1,0 +1,7 @@
+// Linear Arithmetic Theory Test Problem
+// Variables: 2
+// Atoms: 3
+// Clauses: 3
+// Instance: 1
+
+(and (or (5 * x2 >= -4) (not (8 * x2 + 2 * x1 = 2))) (8 * x2 + 2 * x1 = 2) (or (4 * x2 != -1) (5 * x2 >= -4)))

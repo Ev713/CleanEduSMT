@@ -2,12 +2,35 @@
 #define THEORY_LINEAR_H
 
 #include "Theory.h"
-#include "LRA_Solver.h"
 #include <map>
 #include <vector>
 #include <string>
-#include <random>
-#include <ctime>
+#include <cmath>
+
+/**
+ * Epsilon Bound representation: value = q + k*epsilon
+ * where epsilon is a symbolic positive infinitesimal.
+ * Uses lexicographic ordering for comparisons.
+ */
+struct EpsilonBound {
+    double q;  // rational part
+    double k;  // epsilon coefficient (typically 0, 1, or -1)
+    
+    EpsilonBound(double q_ = 0.0, double k_ = 0) : q(q_), k(k_) {}
+    
+    bool operator<(const EpsilonBound& o) const {
+        if (std::abs(q - o.q) > 1e-12) return q < o.q;
+        return k < o.k;
+    }
+    
+    bool operator<=(const EpsilonBound& o) const { 
+        return !(o < *this); 
+    }
+    
+    bool operator==(const EpsilonBound& o) const { 
+        return !(*this < o) && !(o < *this); 
+    }
+};
 
 /**
  * Theory of Linear Integer/Real Arithmetic.
@@ -29,17 +52,24 @@ private:
     std::vector<Literal> current_literals;
     std::vector<Literal> conflict_core;
     
-    LRA_Solver lra_solver;  // Simplex-based constraint solver
-
-    /**
-     * Simplex tableau for checking feasibility
-     */
-    struct SimplexTableau {
-        std::map<std::string, std::map<std::string, double>> matrix;  // Variable -> (slack_var -> coefficient)
-        std::map<std::string, double> solution;                        // Current values
+    // LRA Simplex solver components (inlined from LRA_Solver)
+    struct LRAConstraint {
+        int id;
+        std::vector<std::pair<double, int>> lhs;  // (coefficient, var_id)
+        double rhs;
+        std::string op;  // "<=", ">=", "<", ">", "=", "!="
     };
-
-    SimplexTableau tableau;
+    
+    std::vector<LRAConstraint> lra_constraints;
+    
+    // Tableau components
+    std::vector<std::vector<double>> tableau;  // Coefficient matrix
+    std::vector<EpsilonBound> rhs_column;      // RHS bounds
+    std::vector<int> basis;                     // Basic variable in each row
+    std::vector<double> objective;              // Objective function coefficients
+    int num_vars;                               // Total number of variables
+    int num_original_vars;                      // Original problem variables
+    std::vector<int> row_to_constraint;         // Maps row to original constraint_id
 
     /**
      * Parse a linear inequality like "2*x+3*y>=5" or "x-y<10".
@@ -55,14 +85,20 @@ private:
                                double sign);
 
     /**
-     * Build and solve the simplex tableau.
+     * LRA Simplex algorithm methods (inlined from LRA_Solver)
      */
-    bool checkFeasibility();
-
-    /**
-     * Extract conflict explanation when infeasible.
-     */
-    void computeConflict();
+    void addLRAConstraint(int constraint_id, 
+                          const std::vector<std::pair<double, int>>& lhs,
+                          double rhs, 
+                          const std::string& op);
+    void clearLRA();
+    int checkLRA(const std::vector<std::pair<int, bool>>& active_constraints);
+    void buildTableau(const std::vector<std::pair<int, bool>>& active_constraints);
+    bool phase1();
+    void pivot(int entering, int leaving_row);
+    int selectEntering();
+    int selectLeaving(int entering);
+    int findConflictingConstraint();
 
 public:
     TheoryLinear();
@@ -84,11 +120,6 @@ public:
      * Register a linear constraint for a boolean variable.
      */
     void registerConstraint(int var_id, const Constraint& constraint);
-    
-    /**
-     * Generate a random linear constraint formula.
-     */
-    static std::string generateRandomFormula(const std::vector<std::string>& var_names, int num_constraints, int max_terms = 3, int max_coeff = 10, unsigned int seed = 0);
 };
 
 #endif // THEORY_LINEAR_H

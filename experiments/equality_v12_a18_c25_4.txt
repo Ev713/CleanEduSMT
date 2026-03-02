@@ -1,0 +1,7 @@
+// Equality Theory Test Problem
+// Variables: 12
+// Atoms: 18
+// Clauses: 25
+// Instance: 4
+
+(and (or (= x11 x9) (= x3 x5) (not (= x4 x8))) (or (= x4 x9) (= x4 x11) (= x6 x2) (= x1 x7)) (or (= x11 x8) (= x2 x6)) (or (= x8 x3) (= x4 x9)) (or (= x4 x8) (= x3 x5) (not (= x3 x10)) (not (= x11 x9))) (or (= x11 x8) (= x6 x10) (not (= x7 x3)) (not (= x6 x1))) (not (= x10 x3)) (or (not (= x1 x7)) (= x6 x10) (= x7 x3)) (or (not (= x3 x10)) (= x3 x10)) (or (not (= x11 x6)) (not (= x2 x6)) (= x10 x3) (= x2 x6)) (not (= x4 x3)) (or (not (= x6 x1)) (= x11 x8)) (or (not (= x4 x9)) (= x4 x3) (not (= x4 x11)) (= x1 x7)) (or (= x6 x1) (= x6 x2)) (or (= x6 x1) (= x10 x3)) (or (not (= x3 x10)) (= x1 x7) (= x11 x6)) (or (= x11 x9) (= x11 x9) (not (= x6 x1)) (= x8 x3)) (or (not (= x3 x10)) (= x6 x10) (not (= x8 x3))) (or (not (= x6 x2)) (= x4 x4) (= x4 x3)) (or (not (= x10 x3)) (not (= x2 x6)) (= x4 x3) (= x6 x1)) (or (= x7 x3) (not (= x8 x3)) (not (= x1 x7))) (= x3 x10) (or (not (= x10 x3)) (= x4 x11)) (or (not (= x6 x10)) (not (= x4 x8)) (not (= x3 x10))) (not (= x11 x9)))

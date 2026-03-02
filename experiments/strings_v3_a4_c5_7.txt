@@ -1,0 +1,7 @@
+// String Theory Test Problem
+// Variables: 3
+// Atoms: 4
+// Clauses: 5
+// Instance: 7
+
+(and (not (= x2 + "nq" x3 + x1 + x1)) (= x3 x2 + "qg" + x1) (not (= x3 x2 + "qg" + x1)) (not (= x3 x2 + "qg" + x1)) (or (= x3 + x1 x2) (not (= x3 x2 + "qg" + x1))))

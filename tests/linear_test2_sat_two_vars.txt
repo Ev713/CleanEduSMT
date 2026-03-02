@@ -1,3 +1,0 @@
-; Test 2: Two variables - SAT
-; x1 + x2 >= 10
-x1 x2 >= 10

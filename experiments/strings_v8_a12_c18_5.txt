@@ -1,0 +1,7 @@
+// String Theory Test Problem
+// Variables: 8
+// Atoms: 12
+// Clauses: 18
+// Instance: 5
+
+(and (or (= x7 x6) (= x1 + x8 x6) (= x4 x1 + x8)) (or (not (= x3 x8)) (not (= x1 + x8 x6)) (= x4 x1 + x8)) (or (not (= x3 x8)) (= x3 x8)) (or (= x1 + "ot" + "lyevh" x3) (= x3 + "" + "pa" x7 + "rs") (= x4 + "pvjpq" + x4 x8 + "xbln" + x4)) (or (not (= x1 + "ot" + "lyevh" x3)) (not (= x7 x6)) (= x6 + "kddvi" x2 + x4)) (not (= x6 + "kddvi" x2 + x4)) (or (= x1 + "ot" + "lyevh" x3) (= x6 + "kddvi" x2 + x4)) (or (not (= x3 + "" + "pa" x7 + "rs")) (= x1 + x8 x6)) (or (= x4 + "pvjpq" + x4 x8 + "xbln" + x4) (not (= x1 + "ot" + "lyevh" x3))) (not (= x4 + x5 + "" x3 + x1 + x8)) (= x7 + "vnek" x3 + x1) (or (= x1 + "ot" + "lyevh" x3) (not (= x1 + x8 x6))) (= x7 x6) (or (= x7 x6) (not (= x3 + "" + "pa" x7 + "rs")) (= x4 + "m" x8)) (or (= x1 + "ot" + "lyevh" x3) (= x3 + "" + "pa" x7 + "rs")) (or (= x4 + "m" x8) (= x4 + "fhbt" x5 + "lt" + "frpc") (not (= x7 + "vnek" x3 + x1))) (or (= x7 x6) (not (= x3 + "" + "pa" x7 + "rs"))) (or (= x3 + "" + "pa" x7 + "rs") (not (= x4 + x5 + "" x3 + x1 + x8))))

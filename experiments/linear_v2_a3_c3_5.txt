@@ -1,0 +1,7 @@
+// Linear Arithmetic Theory Test Problem
+// Variables: 2
+// Atoms: 3
+// Clauses: 3
+// Instance: 5
+
+(and (not (3 * x2 + 6 * x1 = -4)) (5 * x2 + 3 * x1 <= -10) (or (not (5 * x2 + 3 * x1 <= -10)) (3 * x2 + 6 * x1 = -4)))

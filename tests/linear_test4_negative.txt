@@ -1,3 +1,0 @@
-; Test 4: Negative coefficients
-; -2x1 + 3x2 <= 7
--2 x1 3 x2 <= 7

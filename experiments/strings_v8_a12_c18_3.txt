@@ -1,0 +1,7 @@
+// String Theory Test Problem
+// Variables: 8
+// Atoms: 12
+// Clauses: 18
+// Instance: 3
+
+(and (not (= x7 + x4 x6 + x3 + "uf")) (or (not (= x4 x8)) (not (= x5 + x1 + x4 x2 + x2 + x4)) (not (= x7 + "ib" x1 + "rkjfi"))) (or (not (= x1 x1)) (not (= x4 x8))) (or (not (= x6 + x5 + "" x8 + x5 + x3)) (= x4 x8) (= x4 x3)) (or (= x7 + x4 x6 + x3 + "uf") (not (= x6 + x5 + "" x8 + x5 + x3)) (= x5 + x1 + x4 x2 + x2 + x4)) (= x5 + "" x8 + x4 + "wti") (= x1 x1) (or (= x7 + "ib" x1 + "rkjfi") (= x8 x4 + "oslsz")) (or (not (= x7 x6 + x1)) (not (= x6 + x5 + "" x8 + x5 + x3)) (= x1 x1)) (or (= x7 x6 + x1) (= x4 x3) (not (= x5 + x1 + x4 x2 + x2 + x4))) (= x7 + "ib" x1 + "rkjfi") (or (not (= x5 + "" x8 + x4 + "wti")) (= x8 x4 + "oslsz")) (or (not (= x7 x6 + x1)) (not (= x1 + "dxs" + "w" x5 + x1 + "one"))) (or (= x4 x3) (not (= x7 x6 + x1))) (or (= x4 x8) (not (= x8 x4 + "oslsz")) (= x4 x8)) (= x1 x1) (not (= x7 + x4 x6 + x3 + "uf")) (or (not (= x4 x3)) (not (= x7 + x4 x6 + x3 + "uf"))))

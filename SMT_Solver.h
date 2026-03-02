@@ -27,6 +27,7 @@ private:
     SAT_Solver sat_engine;
     Theory* theory_engine;
     std::map<int, std::string> atom_map;  // Maps var_id -> theory formula string
+    std::map<std::string, int> atom_cache;  // Maps formula_string -> var_id (for reuse)
     int next_var_id;
 
     /**
@@ -45,14 +46,15 @@ private:
     ParsedFormula parseExpression(const std::string& str, size_t& pos);
 
     /**
-     * Convert parsed formula to CNF and register theory atoms
+     * Tseitin encoding: convert formula tree to CNF
+     * Returns the literal representing the entire subformula
      */
-    void processFormula(const ParsedFormula& formula, std::vector<Clause>& cnf_clauses);
+    Literal tseitin(const ParsedFormula& formula);
 
     /**
-     * Helper to print formula structure (for debugging)
+     * Helper: get formula as string for caching theory atoms
      */
-    std::string formulaToString(const ParsedFormula& formula, int indent = 0) const;
+    std::string formulaToAtomString(const ParsedFormula& formula) const;
 
 public:
     SMT_Solver(Theory* t);
@@ -72,16 +74,6 @@ public:
      * Main solve routine - coordinates SAT and Theory solvers.
      */
     SolverResult solve();
-
-    /**
-     * Parse input and print the formula structure (for testing)
-     */
-    void parseAndPrint(const std::string& input);
-    
-    /**
-     * Generate a random SMT formula combining boolean and theory constraints.
-     */
-    std::string generateRandomFormula(const std::vector<std::string>& bool_vars, const std::vector<std::string>& theory_vars, int num_clauses, int max_clause_size, int num_theory_atoms, unsigned int seed = 0);
 };
 
 #endif

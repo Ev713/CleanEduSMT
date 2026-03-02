@@ -1,0 +1,7 @@
+// String Theory Test Problem
+// Variables: 8
+// Atoms: 10
+// Clauses: 15
+// Instance: 6
+
+(and (or (= x1 + x1 + "s" x7 + "g" + "q") (= x1 + "te" + x6 x1 + x7 + x4) (= x7 x3 + "g" + "jir")) (or (not (= x4 + "zq" x3 + "ud")) (= x7 + x3 x2 + x8 + x6)) (= x5 + x5 x8 + "") (or (not (= x6 + "cofn" + "mgkhy" x1 + x7 + x6)) (= x7 + x3 x2 + x8 + x6)) (or (not (= x8 + x1 + x1 x4)) (not (= x2 + "igqvf" x7 + x5)) (not (= x7 x3 + "g" + "jir"))) (or (= x7 x3 + "g" + "jir") (= x8 + x1 + x1 x4)) (or (not (= x7 x3 + "g" + "jir")) (not (= x1 + x1 + "s" x7 + "g" + "q"))) (or (= x4 + "zq" x3 + "ud") (= x5 + x5 x8 + "") (not (= x1 + x1 + "s" x7 + "g" + "q"))) (not (= x1 + x7 x6)) (not (= x6 + "cofn" + "mgkhy" x1 + x7 + x6)) (or (= x1 + "te" + x6 x1 + x7 + x4) (= x6 + "cofn" + "mgkhy" x1 + x7 + x6) (not (= x7 x3 + "g" + "jir"))) (or (not (= x7 x3 + "g" + "jir")) (= x5 + x5 x8 + "") (not (= x7 + x3 x2 + x8 + x6))) (= x2 + "igqvf" x7 + x5) (not (= x8 + x1 + x1 x4)) (or (= x2 + "igqvf" x7 + x5) (= x4 + "zq" x3 + "ud") (not (= x1 + x7 x6))))

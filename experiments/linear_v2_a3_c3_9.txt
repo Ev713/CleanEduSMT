@@ -1,0 +1,7 @@
+// Linear Arithmetic Theory Test Problem
+// Variables: 2
+// Atoms: 3
+// Clauses: 3
+// Instance: 9
+
+(and (or (not (6 * x1 + 1 * x2 != 10)) (6 * x1 + 1 * x2 != 10)) (or (6 * x1 + 10 * x2 > 7) (not (6 * x1 + 10 * x2 > 7))) (not (6 * x1 + 1 * x2 != 10)))

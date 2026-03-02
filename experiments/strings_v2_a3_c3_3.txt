@@ -1,0 +1,7 @@
+// String Theory Test Problem
+// Variables: 2
+// Atoms: 3
+// Clauses: 3
+// Instance: 3
+
+(and (= x2 + "ik" x1 + "f") (= x1 + x2 + "gjhtr" x1 + "" + "u") (or (= x2 + "rlibt" + x1 x2 + x2) (= x2 + "ik" x1 + "f")))

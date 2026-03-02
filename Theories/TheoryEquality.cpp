@@ -159,34 +159,3 @@ void TheoryEquality::reset() {
     rank.clear();
     conflict_core.clear();
 }
-
-std::string TheoryEquality::generateRandomFormula(const std::vector<std::string>& var_names, int num_equations, unsigned int seed) {
-    if (var_names.empty() || num_equations <= 0) {
-        return "";
-    }
-    
-    std::mt19937 rng(seed == 0 ? std::time(nullptr) : seed);
-    std::uniform_int_distribution<int> var_dist(0, var_names.size() - 1);
-    std::uniform_int_distribution<int> op_dist(0, 1);  // 0 = equality, 1 = disequality
-    
-    std::string result = "(and";
-    for (int i = 0; i < num_equations; ++i) {
-        std::string var1 = var_names[var_dist(rng)];
-        std::string var2 = var_names[var_dist(rng)];
-        
-        // Avoid trivial self-equality
-        if (var1 == var2 && var_names.size() > 1) {
-            var2 = var_names[(var_dist(rng) + 1) % var_names.size()];
-        }
-        
-        if (op_dist(rng) == 0) {
-            // Equality
-            result += " (= " + var1 + " " + var2 + ")";
-        } else {
-            // Disequality
-            result += " (not (= " + var1 + " " + var2 + "))";
-        }
-    }
-    result += ")";
-    return result;
-}

@@ -1,0 +1,13 @@
+Filename,Theory,Vars,Atoms,Clauses,Instance,Result,Time(ms),Error,ErrorMsg
+equality_v2_a3_c3_1.txt,equality,2,3,3,1,SAT,0.151175,NO,
+equality_v2_a3_c3_2.txt,equality,2,3,3,2,SAT,0.14588,NO,
+equality_v2_a3_c3_3.txt,equality,2,3,3,3,SAT,0.15477,NO,
+equality_v3_a4_c5_1.txt,equality,3,4,5,1,UNSAT,0.219144,NO,
+linear_v2_a3_c3_1.txt,linear,2,3,3,1,SAT,0.205048,NO,
+linear_v2_a3_c3_2.txt,linear,2,3,3,2,SAT,0.161913,NO,
+linear_v2_a3_c3_3.txt,linear,2,3,3,3,SAT,0.156733,NO,
+linear_v3_a4_c5_1.txt,linear,3,4,5,1,UNSAT,0.186756,NO,
+strings_v2_a3_c3_1.txt,strings,2,3,3,1,SAT,0.276406,NO,
+strings_v2_a3_c3_2.txt,strings,2,3,3,2,UNSAT,0.161984,NO,
+strings_v2_a3_c3_3.txt,strings,2,3,3,3,UNSAT,0.286673,NO,
+strings_v3_a4_c5_1.txt,strings,3,4,5,1,UNSAT,0.347316,NO,

@@ -1,0 +1,7 @@
+// String Theory Test Problem
+// Variables: 10
+// Atoms: 15
+// Clauses: 20
+// Instance: 4
+
+(and (or (not (= x1 + "bnel" x7)) (not (= x8 x7 + "zsp" + "s")) (not (= x4 + "mz" + x6 x9 + "l")) (not (= x3 + x1 x8))) (not (= x9 x6)) (or (not (= x1 x2 + "jpxqw" + "t")) (= x3 + "kaic" + "hx" x10 + "rmb" + x1) (= x1 + "bnel" x7) (= x9 x6)) (or (not (= x7 + "eo" + x10 x4 + x1)) (= x3 + "kaic" + "hx" x10 + "rmb" + x1)) (or (= x4 + "mz" + x6 x9 + "l") (= x3 x10 + "w")) (or (not (= x3 x10 + "w")) (= x3 + "kaic" + "hx" x10 + "rmb" + x1) (not (= x8 + x6 + "n" x7 + x9 + x9))) (= x3 + x5 + "amteu" x8) (or (= x1 x2 + "jpxqw" + "t") (= x3 + "kaic" + "hx" x10 + "rmb" + x1)) (not (= x9 + x2 + "gtnk" x5 + x3)) (not (= x9 + x2 + "gtnk" x5 + x3)) (not (= x3 x2 + x7 + x9)) (or (= x3 x10 + "w") (= x3 x2 + x7 + x9)) (= x7 + "eo" + x10 x4 + x1) (or (not (= x9 x6)) (= x4 + "mz" + x6 x9 + "l") (not (= x9 x6)) (= x3 + x5 + "amteu" x8)) (or (not (= x1 + "bnel" x7)) (not (= x3 + x1 x8)) (not (= x4 + "mz" + x6 x9 + "l")) (= x9 + x2 + "gtnk" x5 + x3)) (or (= x7 x5) (not (= x9 + x2 + "gtnk" x5 + x3)) (= x9 x6)) (or (not (= x9 + "he" + "ghfcb" x3 + "viosm" + x7)) (= x3 x10 + "w")) (or (not (= x1 + "bnel" x7)) (= x4 + "mz" + x6 x9 + "l")) (or (= x7 x5) (= x8 + x6 + "n" x7 + x9 + x9) (not (= x9 + "he" + "ghfcb" x3 + "viosm" + x7))) (or (= x4 + "mz" + x6 x9 + "l") (= x3 + x5 + "amteu" x8)))

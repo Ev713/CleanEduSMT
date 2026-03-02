@@ -23,14 +23,20 @@ void SAT_Solver::initWatchLists() {
     for (size_t i = 0; i < clauses.size(); i++) {
         if (clauses[i].size() >= 1) {
             int idx0 = literalToIndex(clauses[i][0].var_id, clauses[i][0].is_pos);
-            watch_lists[idx0].push_back(i);
+            // Only add watch if the index is in bounds
+            if (idx0 < (int)watch_lists.size()) {
+                watch_lists[idx0].push_back(i);
+            }
         }
         if (clauses[i].size() >= 2) {
             int idx1 = literalToIndex(clauses[i][1].var_id, clauses[i][1].is_pos);
-            watch_lists[idx1].push_back(i);
+            // Only add watch if the index is in bounds
+            if (idx1 < (int)watch_lists.size()) {
+                watch_lists[idx1].push_back(i);
+            }
         }
         // Bug 3 fix: Enqueue existing unit clauses during initialization
-        if (clauses[i].size() == 1 && assignment[clauses[i][0].var_id] == 0) {
+        if (clauses[i].size() == 1 && clauses[i][0].var_id <= num_vars && assignment[clauses[i][0].var_id] == 0) {
             assignVariable(clauses[i][0].var_id, clauses[i][0].is_pos, 0, i);
         }
     }
@@ -55,17 +61,29 @@ void SAT_Solver::addClause(const Clause& c) {
     // Register watches if watch_lists is initialized
     if (!watch_lists.empty() && c.size() >= 1) {
         int idx0 = literalToIndex(c[0].var_id, c[0].is_pos);
-        watch_lists[idx0].push_back(clause_idx);
+        if (idx0 < (int)watch_lists.size()) {
+            watch_lists[idx0].push_back(clause_idx);
+        }
     }
     if (!watch_lists.empty() && c.size() >= 2) {
         int idx1 = literalToIndex(c[1].var_id, c[1].is_pos);
-        watch_lists[idx1].push_back(clause_idx);
+        if (idx1 < (int)watch_lists.size()) {
+            watch_lists[idx1].push_back(clause_idx);
+        }
     }
     
-    // Bug 3 fix: Immediately propagate unit clauses
-    if (c.size() == 1 && assignment[c[0].var_id] == 0) {
-        assignVariable(c[0].var_id, c[0].is_pos, current_level, clause_idx);
+    // CRITICAL: When adding clause from outside (theory conflict), completely reset solver state
+    // Clear all assignments, trail, and propagation queue to start fresh
+    for (int var = 1; var <= num_vars; var++) {
+        assignment[var] = 0;
+        decision_level[var] = -1;
+        antecedent[var] = -1;
     }
+    trail.clear();
+    while (!propagation_queue.empty()) {
+        propagation_queue.pop();
+    }
+    current_level = 0;
 }
 
 void SAT_Solver::assignVariable(int var_id, bool value, int level, int antecedent_clause) {

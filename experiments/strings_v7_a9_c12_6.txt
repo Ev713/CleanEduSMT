@@ -1,0 +1,7 @@
+// String Theory Test Problem
+// Variables: 7
+// Atoms: 9
+// Clauses: 12
+// Instance: 6
+
+(and (or (not (= x6 x2 + x2 + x7)) (not (= x4 + "xo" + "vuwwa" x6 + x2 + "is")) (= x5 + "y" + "" x2 + x1 + "jx")) (= x2 + x1 + "bggsk" x1 + x3) (= x5 + x1 x4 + x7 + "hyh") (or (not (= x2 + x1 + "bggsk" x1 + x3)) (not (= x6 x2 + x2 + x7)) (= x4 + x5 + "f" x6 + x1 + "qr")) (not (= x5 + x1 x4 + x7 + "hyh")) (or (not (= x4 + x5 + "f" x6 + x1 + "qr")) (not (= x4 + x5 + "f" x6 + x1 + "qr"))) (or (= x4 + "fr" x7) (not (= x4 + x5 + "f" x6 + x1 + "qr"))) (or (not (= x4 + "xo" + "vuwwa" x6 + x2 + "is")) (not (= x5 + x1 x4 + x7 + "hyh"))) (= x5 + "y" + "" x2 + x1 + "jx") (or (= x4 + "fr" x7) (not (= x4 + x5 + "f" x6 + x1 + "qr")) (= x1 + "" + "bva" x7 + x6)) (or (= x4 + "xo" + "vuwwa" x6 + x2 + "is") (not (= x3 + x2 x6 + x4 + x1))) (or (= x1 + "" + "bva" x7 + x6) (= x5 + x1 x4 + x7 + "hyh") (= x1 + "" + "bva" x7 + x6)))

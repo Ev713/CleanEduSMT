@@ -1,0 +1,7 @@
+// Equality Theory Test Problem
+// Variables: 12
+// Atoms: 18
+// Clauses: 25
+// Instance: 3
+
+(and (= x5 x9) (not (= x9 x4)) (or (not (= x9 x4)) (= x3 x2)) (or (= x3 x10) (= x12 x11) (not (= x7 x3))) (= x7 x11) (= x12 x11) (or (not (= x3 x2)) (not (= x3 x10)) (not (= x11 x12))) (or (not (= x4 x7)) (= x9 x10) (= x6 x12)) (not (= x11 x12)) (or (= x12 x11) (= x8 x7) (not (= x12 x11))) (not (= x12 x11)) (or (not (= x9 x4)) (= x3 x10) (not (= x4 x7)) (not (= x9 x4))) (not (= x3 x2)) (or (= x7 x3) (not (= x12 x11)) (= x7 x3) (not (= x12 x11))) (or (not (= x4 x7)) (not (= x6 x12))) (not (= x7 x3)) (or (not (= x5 x9)) (= x8 x7)) (or (= x5 x9) (= x5 x9)) (or (= x1 x6) (= x6 x12) (= x3 x11) (not (= x3 x2))) (or (= x11 x12) (not (= x1 x9))) (or (= x9 x4) (= x3 x2) (not (= x1 x9)) (= x7 x11)) (or (= x3 x2) (not (= x3 x2)) (not (= x4 x6)) (= x4 x6)) (or (= x7 x3) (not (= x6 x12)) (not (= x9 x10))) (or (= x9 x4) (= x11 x12) (not (= x4 x7)) (not (= x4 x6))) (or (= x6 x9) (= x3 x2) (= x6 x12) (= x9 x10)))

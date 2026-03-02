@@ -1,5 +1,0 @@
-// Test 2: SAT equality case
-// x1=x2 AND x2=x3 AND x1=x3
-// This should be SATISFIABLE (all in same equivalence class)
-
-(and (= x1 x2) (and (= x2 x3) (= x1 x3)))

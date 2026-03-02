@@ -2,12 +2,10 @@
 #include <iostream>
 #include <sstream>
 #include <cctype>
-#include <random>
-#include <ctime>
 #include <algorithm>
 #include <set>
 
-TheoryLinear::TheoryLinear() {}
+TheoryLinear::TheoryLinear() : num_vars(0), num_original_vars(0) {}
 
 TheoryLinear::~TheoryLinear() {}
 
@@ -27,7 +25,7 @@ SolverResult TheoryLinear::check() {
     }
     
     // Check using LRA solver
-    int conflict_id = lra_solver.check(active_constraints);
+    int conflict_id = checkLRA(active_constraints);
     
     if (conflict_id == -1) {
         conflict_core.clear();
@@ -53,7 +51,7 @@ void TheoryLinear::reset() {
     current_literals.clear();
     conflict_core.clear();
     constraints.clear();
-    lra_solver.clear();
+    clearLRA();
 }
 
 std::vector<Literal> TheoryLinear::propagate() {
@@ -81,7 +79,7 @@ TheoryAtom TheoryLinear::parseAtom(const std::string& formula, int var_id) {
             }
         }
         
-        lra_solver.addConstraint(var_id, lhs_terms, c.constant, c.op);
+        addLRAConstraint(var_id, lhs_terms, c.constant, c.op);
         
         
         std::cout << "[TheoryLinear] Parsed constraint (var" << var_id << "): ";
@@ -103,13 +101,14 @@ TheoryLinear::Constraint TheoryLinear::parseConstraintString(const std::string& 
     // Don't remove spaces - we need them to separate tokens
     std::string trimmed = formula;
     
-    // Find the operator: <, <=, =, >=, >
+    // Find the operator: <, <=, =, >=, >, !=
     size_t op_pos = std::string::npos;
     std::string op;
     
     // Check for two-character operators first
     size_t pos_ge = trimmed.find(">=");
     size_t pos_le = trimmed.find("<=");
+    size_t pos_ne = trimmed.find("!=");
     
     if (pos_ge != std::string::npos) {
         op_pos = pos_ge;
@@ -117,6 +116,9 @@ TheoryLinear::Constraint TheoryLinear::parseConstraintString(const std::string& 
     } else if (pos_le != std::string::npos) {
         op_pos = pos_le;
         op = "<=";
+    } else if (pos_ne != std::string::npos) {
+        op_pos = pos_ne;
+        op = "!=";
     } else {
         // Single character operators
         for (size_t i = 0; i < trimmed.size(); i++) {
@@ -159,6 +161,11 @@ void TheoryLinear::parseLinearExpression(const std::string& expr,
     bool has_coef = false;
     
     while (iss >> token) {
+        // Skip operators and separators (but not negative signs)
+        if (token == "*" || token == "+") {
+            continue;
+        }
+        
         // Check if token is a variable (starts with 'x' followed by digits)
         if (!token.empty() && token[0] == 'x' && token.length() > 1 && isdigit(token[1])) {
             // This is a variable
@@ -179,7 +186,7 @@ void TheoryLinear::parseLinearExpression(const std::string& expr,
                 coef = num;
                 has_coef = true;
             } catch (...) {
-                std::cerr << "[TheoryLinear] Warning: could not parse token: " << token << std::endl;
+                // Skip tokens that can't be parsed (like "!" from "!=")
             }
         }
     }
@@ -190,68 +197,335 @@ void TheoryLinear::parseLinearExpression(const std::string& expr,
     }
 }
 
-bool TheoryLinear::checkFeasibility() {
-    // Placeholder - not implemented yet
+// ============================================================================
+// LRA Simplex Solver Implementation (inlined from LRA_Solver)
+// ============================================================================
+
+void TheoryLinear::addLRAConstraint(int constraint_id, 
+                                    const std::vector<std::pair<double, int>>& lhs,
+                                    double rhs, 
+                                    const std::string& op) {
+    LRAConstraint c;
+    c.id = constraint_id;
+    c.lhs = lhs;
+    c.rhs = rhs;
+    c.op = op;
+    lra_constraints.push_back(c);
+}
+
+void TheoryLinear::clearLRA() {
+    lra_constraints.clear();
+    tableau.clear();
+    rhs_column.clear();
+    basis.clear();
+    objective.clear();
+    row_to_constraint.clear();
+    num_vars = 0;
+    num_original_vars = 0;
+}
+
+void TheoryLinear::buildTableau(const std::vector<std::pair<int, bool>>& active_constraints) {
+    // Step 1: Collect active constraints and determine variable count
+    std::map<int, int> var_to_col;
+    int num_unique_vars = 0;
+    
+    std::vector<std::pair<LRAConstraint, bool>> active;
+    for (const auto& ac : active_constraints) {
+        for (const auto& c : lra_constraints) {
+            if (c.id == ac.first) {
+                active.push_back({c, ac.second});
+                for (const auto& term : c.lhs) {
+                    if (var_to_col.find(term.second) == var_to_col.end()) {
+                        var_to_col[term.second] = num_unique_vars++;
+                    }
+                }
+                break;
+            }
+        }
+    }
+    
+    // Each original variable becomes TWO columns: x_pos and x_neg
+    int num_rows = active.size();
+    num_original_vars = num_unique_vars * 2;
+    num_vars = num_original_vars + num_rows;
+    
+    // Initialize tableau
+    tableau.assign(num_rows, std::vector<double>(num_vars, 0.0));
+    rhs_column.assign(num_rows, EpsilonBound(0.0, 0));
+    basis.assign(num_rows, -1);
+    row_to_constraint.assign(num_rows, -1);
+    
+    // Step 2: Fill tableau
+    for (int i = 0; i < num_rows; i++) {
+        const LRAConstraint& c = active[i].first;
+        bool is_true = active[i].second;
+        row_to_constraint[i] = c.id;
+        
+        EpsilonBound rhs_bound;
+        std::vector<std::pair<double, int>> coeffs = c.lhs;
+        double rhs_val = c.rhs;
+        
+        if (c.op == "<=") {
+            if (is_true) {
+                rhs_bound = EpsilonBound(rhs_val, 0);
+            } else {
+                for (auto& term : coeffs) {
+                    term.first = -term.first;
+                }
+                rhs_bound = EpsilonBound(-rhs_val, -1);
+            }
+        } else if (c.op == ">=") {
+            if (is_true) {
+                for (auto& term : coeffs) {
+                    term.first = -term.first;
+                }
+                rhs_bound = EpsilonBound(-rhs_val, 0);
+            } else {
+                rhs_bound = EpsilonBound(rhs_val, -1);
+            }
+        } else if (c.op == "<") {
+            if (is_true) {
+                rhs_bound = EpsilonBound(rhs_val, -1);
+            } else {
+                for (auto& term : coeffs) {
+                    term.first = -term.first;
+                }
+                rhs_bound = EpsilonBound(-rhs_val, 0);
+            }
+        } else if (c.op == ">") {
+            if (is_true) {
+                for (auto& term : coeffs) {
+                    term.first = -term.first;
+                }
+                rhs_bound = EpsilonBound(-rhs_val, -1);
+            } else {
+                rhs_bound = EpsilonBound(rhs_val, 0);
+            }
+        } else if (c.op == "=") {
+            if (is_true) {
+                rhs_bound = EpsilonBound(rhs_val, 0);
+            } else {
+                rhs_bound = EpsilonBound(0.0, 0);
+                coeffs.clear();
+            }
+        } else if (c.op == "!=") {
+            if (is_true) {
+                rhs_bound = EpsilonBound(0.0, 0);
+                coeffs.clear();
+            } else {
+                rhs_bound = EpsilonBound(rhs_val, 0);
+            }
+        }
+        
+        for (const auto& term : coeffs) {
+            int base_col = var_to_col[term.second];
+            int pos_col = base_col * 2;
+            int neg_col = base_col * 2 + 1;
+            
+            tableau[i][pos_col] = term.first;
+            tableau[i][neg_col] = -term.first;
+        }
+        
+        int slack_col = num_original_vars + i;
+        tableau[i][slack_col] = 1.0;
+        basis[i] = slack_col;
+        rhs_column[i] = rhs_bound;
+    }
+}
+
+bool TheoryLinear::phase1() {
+    std::vector<int> negative_rows;
+    for (int i = 0; i < (int)rhs_column.size(); i++) {
+        if (rhs_column[i] < EpsilonBound(0.0, 0)) {
+            negative_rows.push_back(i);
+        }
+    }
+    
+    if (negative_rows.empty()) {
+        return true;
+    }
+    
+    int num_artificials = negative_rows.size();
+    int old_num_vars = num_vars;
+    num_vars += num_artificials;
+    
+    for (auto& row : tableau) {
+        row.resize(num_vars, 0.0);
+    }
+    
+    for (int row_idx : negative_rows) {
+        for (int col = 0; col < num_vars; col++) {
+            tableau[row_idx][col] = -tableau[row_idx][col];
+        }
+        rhs_column[row_idx].q = -rhs_column[row_idx].q;
+        rhs_column[row_idx].k = -rhs_column[row_idx].k;
+    }
+    
+    objective.assign(num_vars, 0.0);
+    for (int k = 0; k < num_artificials; k++) {
+        int row = negative_rows[k];
+        int art_col = old_num_vars + k;
+        
+        tableau[row][art_col] = 1.0;
+        basis[row] = art_col;
+        objective[art_col] = 1.0;
+    }
+    
+    for (int k = 0; k < num_artificials; k++) {
+        int row = negative_rows[k];
+        for (int col = 0; col < num_vars; col++) {
+            objective[col] -= tableau[row][col];
+        }
+    }
+    
+    int pivot_count = 0;
+    int max_pivots = 1000 * (int)tableau.size();
+    
+    while (pivot_count < max_pivots) {
+        int entering = selectEntering();
+        if (entering == -1) {
+            break;
+        }
+        
+        int leaving_row = selectLeaving(entering);
+        if (leaving_row == -1) {
+            return false;
+        }
+        
+        pivot(entering, leaving_row);
+        pivot_count++;
+    }
+    
+    if (pivot_count >= max_pivots) {
+        return false;
+    }
+    
+    for (int k = 0; k < num_artificials; k++) {
+        int art_col = old_num_vars + k;
+        for (int row = 0; row < (int)basis.size(); row++) {
+            if (basis[row] == art_col) {
+                if (std::abs(rhs_column[row].q) > 1e-12 || std::abs(rhs_column[row].k) > 1e-12) {
+                    return false;
+                }
+            }
+        }
+    }
+    
+    num_vars = old_num_vars;
+    for (auto& row : tableau) {
+        row.resize(num_vars);
+    }
+    objective.clear();
+    
     return true;
 }
 
-std::string TheoryLinear::generateRandomFormula(const std::vector<std::string>& var_names,
-                                                 int num_constraints,
-                                                 int max_terms_per_constraint,
-                                                 int max_coefficient,
-                                                 unsigned int seed) {
-    if (var_names.empty() || num_constraints <= 0) {
-        return "";
+void TheoryLinear::pivot(int entering, int leaving_row) {
+    double pivot_elem = tableau[leaving_row][entering];
+    
+    if (std::abs(pivot_elem) < 1e-12) {
+        return;
     }
     
-    std::mt19937 rng(seed == 0 ? static_cast<unsigned int>(std::time(nullptr)) : seed);
-    std::uniform_int_distribution<int> var_dist(0, var_names.size() - 1);
-    std::uniform_int_distribution<int> terms_dist(1, std::min(max_terms_per_constraint, (int)var_names.size()));
-    std::uniform_int_distribution<int> coeff_dist(1, max_coefficient);
-    std::uniform_int_distribution<int> const_dist(-max_coefficient, max_coefficient);
-    std::uniform_int_distribution<int> op_dist(0, 5); // <, <=, >, >=, =, !=
+    for (int col = 0; col < num_vars; col++) {
+        tableau[leaving_row][col] /= pivot_elem;
+    }
+    rhs_column[leaving_row].q /= pivot_elem;
+    rhs_column[leaving_row].k /= pivot_elem;
     
-    std::ostringstream oss;
+    basis[leaving_row] = entering;
     
-    for (int i = 0; i < num_constraints; i++) {
-        if (i > 0) oss << " & ";
+    for (int row = 0; row < (int)tableau.size(); row++) {
+        if (row == leaving_row) continue;
         
-        int num_terms = terms_dist(rng);
-        std::set<int> used_vars;
+        double factor = tableau[row][entering];
+        if (std::abs(factor) < 1e-12) continue;
         
-        // Generate left side
-        for (int j = 0; j < num_terms; j++) {
-            int var_idx;
-            do {
-                var_idx = var_dist(rng);
-            } while (used_vars.count(var_idx) && used_vars.size() < var_names.size());
-            used_vars.insert(var_idx);
-            
-            if (j > 0) oss << " ";
-            
-            int coeff = coeff_dist(rng);
-            oss << coeff << " " << var_names[var_idx];
+        for (int col = 0; col < num_vars; col++) {
+            tableau[row][col] -= factor * tableau[leaving_row][col];
         }
-        
-        // Generate operator
-        const char* ops[] = {"<", "<=", ">", ">=", "=", "!="};
-        oss << " " << ops[op_dist(rng)] << " ";
-        
-        // Generate right side (constant or more terms)
-        if (terms_dist(rng) <= 2) {
-            // Just a constant
-            oss << const_dist(rng);
-        } else {
-            // More terms
-            int rhs_terms = terms_dist(rng) / 2;
-            for (int j = 0; j < rhs_terms; j++) {
-                if (j > 0) oss << " ";
-                int coeff = coeff_dist(rng);
-                oss << coeff << " " << var_names[var_dist(rng)];
+        rhs_column[row].q -= factor * rhs_column[leaving_row].q;
+        rhs_column[row].k -= factor * rhs_column[leaving_row].k;
+    }
+    
+    if (!objective.empty()) {
+        double obj_factor = objective[entering];
+        if (std::abs(obj_factor) > 1e-12) {
+            for (int col = 0; col < num_vars; col++) {
+                objective[col] -= obj_factor * tableau[leaving_row][col];
             }
-            oss << " " << const_dist(rng);
+        }
+    }
+}
+
+int TheoryLinear::selectEntering() {
+    if (objective.empty()) return -1;
+    
+    int best = -1;
+    double best_coef = -1e-12;
+    
+    for (int col = 0; col < num_vars; col++) {
+        if (objective[col] < best_coef) {
+            best_coef = objective[col];
+            best = col;
         }
     }
     
-    return oss.str();
+    return best;
+}
+
+int TheoryLinear::selectLeaving(int entering) {
+    int best_row = -1;
+    double best_ratio = 1e100;
+    
+    for (int row = 0; row < (int)tableau.size(); row++) {
+        double coef = tableau[row][entering];
+        
+        if (coef > 1e-12) {
+            double ratio = rhs_column[row].q / coef;
+            
+            if (ratio < best_ratio) {
+                best_ratio = ratio;
+                best_row = row;
+            }
+        }
+    }
+    
+    return best_row;
+}
+
+int TheoryLinear::findConflictingConstraint() {
+    for (int row = 0; row < (int)rhs_column.size(); row++) {
+        if (rhs_column[row] < EpsilonBound(0.0, 0)) {
+            return row_to_constraint[row];
+        }
+    }
+    
+    for (int row = 0; row < (int)basis.size(); row++) {
+        if (basis[row] >= num_original_vars) {
+            return row_to_constraint[row];
+        }
+    }
+    
+    if (!row_to_constraint.empty()) {
+        return row_to_constraint[0];
+    }
+    
+    return -1;
+}
+
+int TheoryLinear::checkLRA(const std::vector<std::pair<int, bool>>& active_constraints) {
+    if (active_constraints.empty()) {
+        return -1;
+    }
+    
+    buildTableau(active_constraints);
+    bool feasible = phase1();
+    
+    if (!feasible) {
+        int conflict_id = findConflictingConstraint();
+        return conflict_id;
+    }
+    
+    return -1;
 }

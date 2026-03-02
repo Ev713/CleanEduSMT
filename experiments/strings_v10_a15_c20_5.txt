@@ -1,0 +1,7 @@
+// String Theory Test Problem
+// Variables: 10
+// Atoms: 15
+// Clauses: 20
+// Instance: 5
+
+(and (= x9 x1 + x2 + "my") (not (= x10 + x10 x9 + "rvv" + "lab")) (= x2 x9 + "lh" + "tsk") (or (= x8 + "" x1 + "kisrm") (= x8 + "" x1 + "kisrm") (= x9 + "iw" + "" x1 + x5 + x2) (= x6 + "ehy" x8 + "qzfr" + "lowqx")) (not (= x8 + "" x1 + "kisrm")) (or (= x10 + x10 x9 + "rvv" + "lab") (not (= x2 x7 + "slw" + "u")) (= x10 + x10 x9 + "rvv" + "lab") (= x9 x1 + x2 + "my")) (or (not (= x9 x7 + "l" + "oxi")) (not (= x1 x5 + x7))) (or (= x5 x8 + x7) (not (= x9 x1 + x2 + "my"))) (or (not (= x7 + "z" x9 + "yp" + "phwfw")) (= x5 x8 + x7)) (or (= x8 + "" x1 + "kisrm") (not (= x2 + "k" + x5 x5)) (not (= x9 x1 + x2 + "my")) (not (= x7 + "z" x9 + "yp" + "phwfw"))) (or (not (= x2 x9 + "lh" + "tsk")) (not (= x9 x7 + "l" + "oxi")) (= x2 x9 + "lh" + "tsk")) (or (= x10 + x10 x9 + "rvv" + "lab") (= x2 x9 + "lh" + "tsk") (not (= x8 + "" x1 + "kisrm"))) (or (= x6 + "ehy" x8 + "qzfr" + "lowqx") (not (= x9 x7 + "l" + "oxi"))) (not (= x4 x7)) (or (not (= x2 x7 + "slw" + "u")) (not (= x8 + "" x1 + "kisrm")) (not (= x8 + "" x1 + "kisrm")) (= x2 + "k" + x5 x5)) (not (= x6 + "ehy" x8 + "qzfr" + "lowqx")) (or (not (= x2 + "k" + x5 x5)) (= x1 x5 + x7) (= x4 x7)) (or (not (= x2 + "k" + x5 x5)) (not (= x9 + "iw" + "" x1 + x5 + x2)) (not (= x9 + "iw" + "" x1 + x5 + x2)) (= x2 + "nzah" + x9 x4 + x4 + x4)) (= x9 + "iw" + "" x1 + x5 + x2) (or (not (= x5 x8 + x7)) (= x9 x1 + x2 + "my") (not (= x7 + "z" x9 + "yp" + "phwfw"))))

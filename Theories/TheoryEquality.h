@@ -5,8 +5,6 @@
 #include <map>
 #include <string>
 #include <set>
-#include <random>
-#include <ctime>
 
 /**
  * Theory of Equality with Uninterpreted Functions (EUF).
@@ -62,11 +60,6 @@ public:
      * This is called during initialization to map boolean variables to equalities.
      */
     void registerEquality(int var_id, const std::string& term1, const std::string& term2);
-    
-    /**
-     * Generate a random equality/inequality formula.
-     */
-    static std::string generateRandomFormula(const std::vector<std::string>& var_names, int num_equations, unsigned int seed = 0);
 };
 
 #endif // THEORY_EQUALITY_H

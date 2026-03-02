@@ -1,0 +1,7 @@
+// Linear Arithmetic Theory Test Problem
+// Variables: 2
+// Atoms: 3
+// Clauses: 3
+// Instance: 2
+
+(and (6 * x1 + 9 * x2 < 2) (or (9 * x2 + 3 * x1 < -9) (6 * x1 + 9 * x2 < 2)) (6 * x1 + 9 * x2 < 2))

@@ -1,0 +1,7 @@
+// Linear Arithmetic Theory Test Problem
+// Variables: 8
+// Atoms: 10
+// Clauses: 15
+// Instance: 4
+
+(and (or (4 * x5 + 6 * x6 < 6) (not (1 * x7 < -9))) (or (not (9 * x3 <= 10)) (2 * x2 >= -8)) (or (not (10 * x8 < -9)) (not (2 * x2 >= -8))) (or (5 * x1 + 10 * x4 <= -8) (1 * x7 < -9)) (or (2 * x2 >= -8) (not (2 * x2 >= -8))) (not (10 * x8 < -9)) (or (1 * x7 < -9) (10 * x8 < -9)) (or (not (2 * x5 = 6)) (not (10 * x8 < -9))) (2 * x2 >= -8) (or (2 * x2 >= -8) (not (2 * x5 = 6)) (2 * x2 >= -8)) (or (not (4 * x5 + 6 * x6 < 6)) (2 * x8 + 4 * x7 < 0)) (not (10 * x8 < -9)) (not (7 * x1 != 3)) (1 * x7 < -9) (or (10 * x8 < -9) (1 * x7 < -9) (1 * x7 > 4)))

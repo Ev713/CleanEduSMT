@@ -1,0 +1,7 @@
+// String Theory Test Problem
+// Variables: 8
+// Atoms: 10
+// Clauses: 15
+// Instance: 3
+
+(and (not (= x1 + "" x6)) (or (= x1 + "" x6) (not (= x6 + "n" + "huse" x8 + "")) (= x1 x4 + x2 + x8)) (or (= x7 + x2 + "a" x8 + "qmkdg") (= x1 x4 + x2 + x8) (= x5 x5 + x1 + x6)) (or (= x6 + "tafox" + x7 x8 + x5 + x8) (not (= x1 x4 + x2 + x8))) (or (= x1 x4 + x2 + x8) (not (= x7 + x2 + "a" x8 + "qmkdg"))) (or (= x4 + x7 + "qssse" x3 + x1) (= x4 + x7 + "qssse" x3 + x1)) (or (= x8 x2 + "vh" + x3) (= x5 x5 + x1 + x6) (= x1 x4 + x2 + x8)) (or (= x6 x3) (not (= x6 x3))) (or (= x4 + x7 + "qssse" x3 + x1) (= x6 + "n" + "huse" x8 + "") (= x7 + x2 + "a" x8 + "qmkdg")) (or (not (= x5 x5 + x1 + x6)) (not (= x1 + "" x6)) (not (= x1 x4 + x2 + x8))) (= x4 x3 + "sbbku") (or (= x1 + "" x6) (not (= x5 x5 + x1 + x6)) (not (= x6 + "n" + "huse" x8 + ""))) (or (not (= x8 x2 + "vh" + x3)) (not (= x6 x3)) (not (= x4 x3 + "sbbku"))) (not (= x6 + "n" + "huse" x8 + "")) (or (not (= x5 x5 + x1 + x6)) (= x6 x3) (not (= x6 + "tafox" + x7 x8 + x5 + x8))))

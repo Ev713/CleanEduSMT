@@ -1,0 +1,7 @@
+// String Theory Test Problem
+// Variables: 2
+// Atoms: 3
+// Clauses: 3
+// Instance: 6
+
+(and (or (= x1 x2) (= x1 x2)) (or (= x1 + "" x2 + x2 + "m") (= x1 x2)) (= x1 + "" x2 + x2 + "m"))
