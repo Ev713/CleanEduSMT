@@ -6,6 +6,8 @@
 #include <map>
 #include <vector>
 #include <string>
+#include <random>
+#include <ctime>
 
 /**
  * Theory of Linear Integer/Real Arithmetic.
@@ -82,6 +84,11 @@ public:
      * Register a linear constraint for a boolean variable.
      */
     void registerConstraint(int var_id, const Constraint& constraint);
+    
+    /**
+     * Generate a random linear constraint formula.
+     */
+    static std::string generateRandomFormula(const std::vector<std::string>& var_names, int num_constraints, int max_terms = 3, int max_coeff = 10, unsigned int seed = 0);
 };
 
 #endif // THEORY_LINEAR_H

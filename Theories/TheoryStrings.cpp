@@ -3,6 +3,8 @@
 #include <sstream>
 #include <cctype>
 #include <algorithm>
+#include <random>
+#include <ctime>
 
 TheoryStrings::TheoryStrings() : fresh_counter(0) {}
 
@@ -759,6 +761,71 @@ std::string TheoryStrings::wordToString(const Word& word) const {
             oss << "\"" << term.value << "\"";
         } else {
             oss << term.value;
+        }
+    }
+    
+    return oss.str();
+}
+
+std::string TheoryStrings::generateRandomFormula(const std::vector<std::string>& var_names,
+                                                  int num_equations,
+                                                  int max_terms_per_side,
+                                                  int max_constant_length,
+                                                  unsigned int seed) {
+    if (var_names.empty() || num_equations <= 0) {
+        return "";
+    }
+    
+    std::mt19937 rng(seed == 0 ? static_cast<unsigned int>(std::time(nullptr)) : seed);
+    std::uniform_int_distribution<int> var_dist(0, var_names.size() - 1);
+    std::uniform_int_distribution<int> terms_dist(1, max_terms_per_side);
+    std::uniform_int_distribution<int> len_dist(0, max_constant_length);
+    std::uniform_int_distribution<int> char_dist('a', 'z');
+    std::uniform_int_distribution<int> term_type(0, 1); // 0 = variable, 1 = constant
+    
+    std::ostringstream oss;
+    
+    for (int i = 0; i < num_equations; i++) {
+        if (i > 0) oss << " & ";
+        
+        // Generate left side
+        int lhs_terms = terms_dist(rng);
+        for (int j = 0; j < lhs_terms; j++) {
+            if (j > 0) oss << "+";
+            
+            if (term_type(rng) == 0 || j == 0) {
+                // Variable
+                oss << var_names[var_dist(rng)];
+            } else {
+                // Constant
+                int len = len_dist(rng);
+                oss << "\"";
+                for (int k = 0; k < len; k++) {
+                    oss << static_cast<char>(char_dist(rng));
+                }
+                oss << "\"";
+            }
+        }
+        
+        oss << "=";
+        
+        // Generate right side
+        int rhs_terms = terms_dist(rng);
+        for (int j = 0; j < rhs_terms; j++) {
+            if (j > 0) oss << "+";
+            
+            if (term_type(rng) == 0 || j == 0) {
+                // Variable
+                oss << var_names[var_dist(rng)];
+            } else {
+                // Constant
+                int len = len_dist(rng);
+                oss << "\"";
+                for (int k = 0; k < len; k++) {
+                    oss << static_cast<char>(char_dist(rng));
+                }
+                oss << "\"";
+            }
         }
     }
     

@@ -2,7 +2,10 @@
 #include <iostream>
 #include <sstream>
 #include <cctype>
+#include <random>
+#include <ctime>
 #include <algorithm>
+#include <set>
 
 TheoryLinear::TheoryLinear() {}
 
@@ -190,4 +193,65 @@ void TheoryLinear::parseLinearExpression(const std::string& expr,
 bool TheoryLinear::checkFeasibility() {
     // Placeholder - not implemented yet
     return true;
+}
+
+std::string TheoryLinear::generateRandomFormula(const std::vector<std::string>& var_names,
+                                                 int num_constraints,
+                                                 int max_terms_per_constraint,
+                                                 int max_coefficient,
+                                                 unsigned int seed) {
+    if (var_names.empty() || num_constraints <= 0) {
+        return "";
+    }
+    
+    std::mt19937 rng(seed == 0 ? static_cast<unsigned int>(std::time(nullptr)) : seed);
+    std::uniform_int_distribution<int> var_dist(0, var_names.size() - 1);
+    std::uniform_int_distribution<int> terms_dist(1, std::min(max_terms_per_constraint, (int)var_names.size()));
+    std::uniform_int_distribution<int> coeff_dist(1, max_coefficient);
+    std::uniform_int_distribution<int> const_dist(-max_coefficient, max_coefficient);
+    std::uniform_int_distribution<int> op_dist(0, 5); // <, <=, >, >=, =, !=
+    
+    std::ostringstream oss;
+    
+    for (int i = 0; i < num_constraints; i++) {
+        if (i > 0) oss << " & ";
+        
+        int num_terms = terms_dist(rng);
+        std::set<int> used_vars;
+        
+        // Generate left side
+        for (int j = 0; j < num_terms; j++) {
+            int var_idx;
+            do {
+                var_idx = var_dist(rng);
+            } while (used_vars.count(var_idx) && used_vars.size() < var_names.size());
+            used_vars.insert(var_idx);
+            
+            if (j > 0) oss << " ";
+            
+            int coeff = coeff_dist(rng);
+            oss << coeff << " " << var_names[var_idx];
+        }
+        
+        // Generate operator
+        const char* ops[] = {"<", "<=", ">", ">=", "=", "!="};
+        oss << " " << ops[op_dist(rng)] << " ";
+        
+        // Generate right side (constant or more terms)
+        if (terms_dist(rng) <= 2) {
+            // Just a constant
+            oss << const_dist(rng);
+        } else {
+            // More terms
+            int rhs_terms = terms_dist(rng) / 2;
+            for (int j = 0; j < rhs_terms; j++) {
+                if (j > 0) oss << " ";
+                int coeff = coeff_dist(rng);
+                oss << coeff << " " << var_names[var_dist(rng)];
+            }
+            oss << " " << const_dist(rng);
+        }
+    }
+    
+    return oss.str();
 }

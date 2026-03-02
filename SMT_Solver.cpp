@@ -2,6 +2,8 @@
 #include <iostream>
 #include <cctype>
 #include <algorithm>
+#include <random>
+#include <ctime>
 
 SMT_Solver::SMT_Solver(Theory* t) : theory_engine(t), next_var_id(1) {}
 
@@ -239,4 +241,52 @@ SolverResult SMT_Solver::solve() {
             sat_engine.addClause(blocking_clause);
         }
     }
+}
+
+std::string SMT_Solver::generateRandomFormula(const std::vector<std::string>& bool_vars, const std::vector<std::string>& theory_vars, int num_clauses, int max_clause_size, int num_theory_atoms, unsigned int seed) {
+    if (bool_vars.empty() && theory_vars.empty()) {
+        return "";
+    }
+    
+    std::mt19937 rng(seed == 0 ? std::time(nullptr) : seed);
+    
+    // Generate boolean part using SAT_Solver's method if available
+    std::string boolean_part = "";
+    if (!bool_vars.empty() && num_clauses > 0) {
+        // Create simple boolean clauses
+        boolean_part = "(and";
+        std::uniform_int_distribution<int> var_dist(0, bool_vars.size() - 1);
+        std::uniform_int_distribution<int> size_dist(1, max_clause_size);
+        std::uniform_int_distribution<int> neg_dist(0, 1);
+        
+        for (int i = 0; i < num_clauses; ++i) {
+            int clause_size = size_dist(rng);
+            boolean_part += " (or";
+            for (int j = 0; j < clause_size; ++j) {
+                std::string var = bool_vars[var_dist(rng)];
+                if (neg_dist(rng) == 1) {
+                    boolean_part += " (not " + var + ")";
+                } else {
+                    boolean_part += " " + var;
+                }
+            }
+            boolean_part += ")";
+        }
+        boolean_part += ")";
+    }
+    
+    // Generate theory part - this would need to call the specific theory's generator
+    // For now, just return the boolean part or indicate theory atoms are needed
+    if (num_theory_atoms > 0 && !theory_vars.empty()) {
+        // This is a placeholder - in practice, you'd call the specific theory's generator
+        std::string combined = "(and";
+        if (!boolean_part.empty() && boolean_part != "(and)") {
+            combined += " " + boolean_part;
+        }
+        // Add theory atoms here based on the specific theory type
+        combined += ")";
+        return combined;
+    }
+    
+    return boolean_part;
 }

@@ -6,6 +6,8 @@
 #include "SAT_Solver.h"
 #include <fstream>
 #include <sstream>
+#include <random>
+#include <ctime>
 
 class SMT_Solver {
 public:
@@ -75,6 +77,11 @@ public:
      * Parse input and print the formula structure (for testing)
      */
     void parseAndPrint(const std::string& input);
+    
+    /**
+     * Generate a random SMT formula combining boolean and theory constraints.
+     */
+    std::string generateRandomFormula(const std::vector<std::string>& bool_vars, const std::vector<std::string>& theory_vars, int num_clauses, int max_clause_size, int num_theory_atoms, unsigned int seed = 0);
 };
 
 #endif

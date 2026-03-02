@@ -7,6 +7,8 @@
 #include <map>
 #include <set>
 #include <iostream>
+#include <random>
+#include <ctime>
 
 /**
  * String Theory Solver for word equations.
@@ -69,6 +71,11 @@ public:
      * This is what the solver algorithm will operate on.
      */
     std::vector<WordEquation> getEquations() const;
+    
+    /**
+     * Generate a random string equation formula.
+     */
+    static std::string generateRandomFormula(const std::vector<std::string>& var_names, int num_equations, int max_terms = 3, int max_len = 5, unsigned int seed = 0);
     
     /**
      * Debug method to print the current state of active equations.

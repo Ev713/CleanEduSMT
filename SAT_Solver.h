@@ -3,6 +3,8 @@
 #include "common.h"
 #include <vector>
 #include <queue>
+#include <random>
+#include <string>
 
 class SAT_Solver {
 public:
@@ -14,6 +16,12 @@ public:
     Assignment getAssignment() const;
     void reset();  // Clear assignments but keep clauses
     void clear();  // Clear everything
+    
+    // Random formula generation
+    static std::string generateRandomFormula(const std::vector<std::string>& var_names, 
+                                            int num_clauses, 
+                                            int max_clause_size,
+                                            unsigned int seed = 0);
 
 private:
     int num_vars;

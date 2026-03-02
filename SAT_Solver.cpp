@@ -2,6 +2,9 @@
 #include <iostream>
 #include <algorithm>
 #include <set>
+#include <sstream>
+#include <random>
+#include <ctime>
 
 SAT_Solver::SAT_Solver() : num_vars(0), current_level(0) {}
 
@@ -330,4 +333,39 @@ void SAT_Solver::clear() {
     reset();
     num_vars = 0;
     watch_lists.clear();
+}
+
+std::string SAT_Solver::generateRandomFormula(const std::vector<std::string>& var_names,
+                                               int num_clauses,
+                                               int max_clause_size,
+                                               unsigned int seed) {
+    if (var_names.empty() || num_clauses <= 0) {
+        return "";
+    }
+    
+    std::mt19937 rng(seed == 0 ? static_cast<unsigned int>(std::time(nullptr)) : seed);
+    std::uniform_int_distribution<int> var_dist(0, var_names.size() - 1);
+    std::uniform_int_distribution<int> size_dist(1, max_clause_size);
+    std::uniform_int_distribution<int> neg_dist(0, 1);
+    
+    std::ostringstream oss;
+    
+    for (int i = 0; i < num_clauses; i++) {
+        if (i > 0) oss << " & ";
+        oss << "(";
+        
+        int clause_size = size_dist(rng);
+        for (int j = 0; j < clause_size; j++) {
+            if (j > 0) oss << " | ";
+            
+            bool negated = neg_dist(rng) == 1;
+            if (negated) oss << "~";
+            
+            oss << var_names[var_dist(rng)];
+        }
+        
+        oss << ")";
+    }
+    
+    return oss.str();
 }
