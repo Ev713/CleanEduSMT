@@ -1,0 +1,116 @@
+\doxysection{Theory Class Reference}
+\hypertarget{classTheory}{}\label{classTheory}\index{Theory@{Theory}}
+
+
+{\ttfamily \#include $<$Theory.\+h$>$}
+
+
+
+Inheritance diagram for Theory\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classTheory__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Theory\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=153pt]{classTheory__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \mbox{\hyperlink{classTheory_addda3640fb867f743fba54e6df102430}{add\+Literal}} (\mbox{\hyperlink{structLiteral}{Literal}} lit)=0
+\item 
+virtual Solver\+Result \mbox{\hyperlink{classTheory_aa5fa7953caebeaecd9fe1c83f372d932}{check}} ()=0
+\item 
+virtual std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ \mbox{\hyperlink{classTheory_a6a4eacb66a12987fa0d03d44495bba26}{explain}} ()=0
+\item 
+virtual void \mbox{\hyperlink{classTheory_ae4112645cbdbd10a7dfb99fdaa325c67}{reset}} ()=0
+\item 
+virtual std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ \mbox{\hyperlink{classTheory_a1c31a50b7fdb0a02e43db29f6a00cd6d}{propagate}} ()
+\item 
+virtual \mbox{\hyperlink{structTheoryAtom}{Theory\+Atom}} \mbox{\hyperlink{classTheory_ad3ecf8fe19b9c05adcbc09478bf09aff}{parse\+Atom}} (const std\+::string \&atom\+\_\+str, int var\+\_\+id)=0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Abstract Base Class for \doxylink{classTheory}{Theory} Solvers. This defines the \textquotesingle{}DEDUCTION\textquotesingle{} component mentioned in the text. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classTheory_addda3640fb867f743fba54e6df102430}\label{classTheory_addda3640fb867f743fba54e6df102430} 
+\index{Theory@{Theory}!addLiteral@{addLiteral}}
+\index{addLiteral@{addLiteral}!Theory@{Theory}}
+\doxysubsubsection{\texorpdfstring{addLiteral()}{addLiteral()}}
+{\footnotesize\ttfamily virtual void Theory\+::add\+Literal (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLiteral}{Literal}}}]{lit }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+Adds a theory literal (an atom or its negation) to the current conjunctive fragment to be checked\mbox{[}cite\+: 163\mbox{]}. 
+
+Implemented in \mbox{\hyperlink{classTheoryEquality_a1fad27dc29575ec7b39e792dd7314938}{Theory\+Equality}}, \mbox{\hyperlink{classTheoryLinear_a1e320a0d6f9d22d8dd26f4ac2f372b05}{Theory\+Linear}}, and \mbox{\hyperlink{classTheoryStrings_a567802a3de462b5d0e9f1dd43f50da9b}{Theory\+Strings}}.
+
+\Hypertarget{classTheory_aa5fa7953caebeaecd9fe1c83f372d932}\label{classTheory_aa5fa7953caebeaecd9fe1c83f372d932} 
+\index{Theory@{Theory}!check@{check}}
+\index{check@{check}!Theory@{Theory}}
+\doxysubsubsection{\texorpdfstring{check()}{check()}}
+{\footnotesize\ttfamily virtual Solver\+Result Theory\+::check (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+The core decision procedure (DP\+\_\+T). Checks if the current conjunction of literals is T-\/satisfiable\mbox{[}cite\+: 17, 28\mbox{]}. Returns SATISFIABLE or UNSATISFIABLE\mbox{[}cite\+: 171\mbox{]}. 
+
+Implemented in \mbox{\hyperlink{classTheoryEquality_a7d7a516da7c0ff65688606c13f83350b}{Theory\+Equality}}, \mbox{\hyperlink{classTheoryLinear_a4f333f9962d147afcac087d755f566a0}{Theory\+Linear}}, and \mbox{\hyperlink{classTheoryStrings_a30e78831ca635c8617a34579ff2b149e}{Theory\+Strings}}.
+
+\Hypertarget{classTheory_a6a4eacb66a12987fa0d03d44495bba26}\label{classTheory_a6a4eacb66a12987fa0d03d44495bba26} 
+\index{Theory@{Theory}!explain@{explain}}
+\index{explain@{explain}!Theory@{Theory}}
+\doxysubsubsection{\texorpdfstring{explain()}{explain()}}
+{\footnotesize\ttfamily virtual std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ Theory\+::explain (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+Explanation/\+Conflict Analysis. If \doxylink{classTheory_aa5fa7953caebeaecd9fe1c83f372d932}{check()} returns UNSATISFIABLE, this returns the \textquotesingle{}unsatisfiable core\textquotesingle{}— the minimal subset of literals that caused the conflict\mbox{[}cite\+: 365, 370\mbox{]}. This is used to build a \textquotesingle{}strong lemma\textquotesingle{} or blocking clause\mbox{[}cite\+: 358, 363\mbox{]}. 
+
+Implemented in \mbox{\hyperlink{classTheoryEquality_ad7ae223bdabbd8ca9eee3b3cebfd9c39}{Theory\+Equality}}, \mbox{\hyperlink{classTheoryLinear_af9388e56a40df237baba20d2ddee36dd}{Theory\+Linear}}, and \mbox{\hyperlink{classTheoryStrings_a6b0b44b99bcfa19e15ae683591cfde88}{Theory\+Strings}}.
+
+\Hypertarget{classTheory_ad3ecf8fe19b9c05adcbc09478bf09aff}\label{classTheory_ad3ecf8fe19b9c05adcbc09478bf09aff} 
+\index{Theory@{Theory}!parseAtom@{parseAtom}}
+\index{parseAtom@{parseAtom}!Theory@{Theory}}
+\doxysubsubsection{\texorpdfstring{parseAtom()}{parseAtom()}}
+{\footnotesize\ttfamily virtual \mbox{\hyperlink{structTheoryAtom}{Theory\+Atom}} Theory\+::parse\+Atom (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{atom\+\_\+str,  }\item[{int}]{var\+\_\+id }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+Parse a theory atom from a string representation. Each theory knows how to parse its own formulas\+:
+\begin{DoxyItemize}
+\item Equality\+: "{}x1=x2"{}, "{}!(x1=x2)"{}
+\item Linear\+: "{}2\texorpdfstring{$\ast$}{*}x+3\texorpdfstring{$\ast$}{*}y$>$=5"{}, "{}x-\/y$<$10"{}
+\item Strings\+: "{}a+x+b=y+c+b"{} Returns a \doxylink{structTheoryAtom}{Theory\+Atom} with a variable ID and the formula string. 
+\end{DoxyItemize}
+
+Implemented in \mbox{\hyperlink{classTheoryEquality_a1781826b162865dc1e7f7717c1d0f940}{Theory\+Equality}}, \mbox{\hyperlink{classTheoryLinear_a1ea34e87d0c6ef0f0c03077efeb63670}{Theory\+Linear}}, and \mbox{\hyperlink{classTheoryStrings_a1bd32f75ed29c0c9e59471d1bdeb2c61}{Theory\+Strings}}.
+
+\Hypertarget{classTheory_a1c31a50b7fdb0a02e43db29f6a00cd6d}\label{classTheory_a1c31a50b7fdb0a02e43db29f6a00cd6d} 
+\index{Theory@{Theory}!propagate@{propagate}}
+\index{propagate@{propagate}!Theory@{Theory}}
+\doxysubsubsection{\texorpdfstring{propagate()}{propagate()}}
+{\footnotesize\ttfamily virtual std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ Theory\+::propagate (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+Optional\+: \doxylink{classTheory}{Theory} Propagation. Returns literals that are T-\/implied by the current partial assignment\mbox{[}cite\+: 264, 328\mbox{]}. For example, if (x=y) and (y=z) are set, it might return (x=z)\mbox{[}cite\+: 332\mbox{]}. 
+
+Reimplemented in \mbox{\hyperlink{classTheoryLinear_a2d48af91fd457ef0d5ea2bc881db907c}{Theory\+Linear}}, and \mbox{\hyperlink{classTheoryStrings_a65533ec63d145a0624e62f0ca824422e}{Theory\+Strings}}.
+
+\Hypertarget{classTheory_ae4112645cbdbd10a7dfb99fdaa325c67}\label{classTheory_ae4112645cbdbd10a7dfb99fdaa325c67} 
+\index{Theory@{Theory}!reset@{reset}}
+\index{reset@{reset}!Theory@{Theory}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}}
+{\footnotesize\ttfamily virtual void Theory\+::reset (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+Resets the theory solver\textquotesingle{}s internal state (e.\+g., clears the equality graph) to prepare for a new assignment from the SAT solver\mbox{[}cite\+: 166\mbox{]}. 
+
+Implemented in \mbox{\hyperlink{classTheoryEquality_a34dcd76b6d7f69e468b2ab1b8b2d130f}{Theory\+Equality}}, \mbox{\hyperlink{classTheoryLinear_a8ffd2700241109a2c63714257c2ef38b}{Theory\+Linear}}, and \mbox{\hyperlink{classTheoryStrings_a66d46be628bf7546388c8310468d38a2}{Theory\+Strings}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+Theories/Theory.\+h\end{DoxyCompactItemize}

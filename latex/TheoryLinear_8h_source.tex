@@ -1,0 +1,105 @@
+\doxysection{Theory\+Linear.\+h}
+\hypertarget{TheoryLinear_8h_source}{}\label{TheoryLinear_8h_source}\index{Theories/TheoryLinear.h@{Theories/TheoryLinear.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ THEORY\_LINEAR\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ THEORY\_LINEAR\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}Theory.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structEpsilonBound}{EpsilonBound}}\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{double}\ q;\ \ \textcolor{comment}{//\ rational\ part}}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{double}\ k;\ \ \textcolor{comment}{//\ epsilon\ coefficient\ (typically\ 0,\ 1,\ or\ -\/1)}}
+\DoxyCodeLine{00018\ \ \ \ \ }
+\DoxyCodeLine{00019\ \ \ \ \ \mbox{\hyperlink{structEpsilonBound}{EpsilonBound}}(\textcolor{keywordtype}{double}\ q\_\ =\ 0.0,\ \textcolor{keywordtype}{double}\ k\_\ =\ 0)\ :\ q(q\_),\ k(k\_)\ \{\}}
+\DoxyCodeLine{00020\ \ \ \ \ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{bool}\ operator<(\textcolor{keyword}{const}\ \mbox{\hyperlink{structEpsilonBound}{EpsilonBound}}\&\ o)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (std::abs(q\ -\/\ o.q)\ >\ 1e-\/12)\ \textcolor{keywordflow}{return}\ q\ <\ o.q;}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ k\ <\ o.k;}
+\DoxyCodeLine{00024\ \ \ \ \ \}}
+\DoxyCodeLine{00025\ \ \ \ \ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{bool}\ operator<=(\textcolor{keyword}{const}\ \mbox{\hyperlink{structEpsilonBound}{EpsilonBound}}\&\ o)\textcolor{keyword}{\ const\ }\{\ }
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ !(o\ <\ *\textcolor{keyword}{this});\ }
+\DoxyCodeLine{00028\ \ \ \ \ \}}
+\DoxyCodeLine{00029\ \ \ \ \ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{bool}\ operator==(\textcolor{keyword}{const}\ \mbox{\hyperlink{structEpsilonBound}{EpsilonBound}}\&\ o)\textcolor{keyword}{\ const\ }\{\ }
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ !(*\textcolor{keyword}{this}\ <\ o)\ \&\&\ !(o\ <\ *\textcolor{keyword}{this});\ }
+\DoxyCodeLine{00032\ \ \ \ \ \}}
+\DoxyCodeLine{00033\ \};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classTheoryLinear}{TheoryLinear}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classTheory}{Theory}}\ \{}
+\DoxyCodeLine{00041\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ Represents\ a\ linear\ constraint:\ a1*x1\ +\ a2*x2\ +\ ...\ +\ an*xn\ ≥\ b\ (or\ ≤,\ =,\ etc.)}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{struct\ }Constraint\ \{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ std::map<std::string,\ double>\ coefficients;\ \ \textcolor{comment}{//\ variable\ -\/>\ coefficient}}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ constant;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ right-\/hand\ side}}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ std::string\ op;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ "{}<"{},\ "{}<="{},\ "{}="{},\ "{}>="{},\ "{}>"{}}}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ var\_id;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ The\ boolean\ variable\ representing\ this\ constraint}}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ is\_negated;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ If\ the\ literal\ is\ negated}}
+\DoxyCodeLine{00049\ \ \ \ \ \};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ std::vector<Constraint>\ constraints;}
+\DoxyCodeLine{00052\ \ \ \ \ std::vector<Literal>\ current\_literals;}
+\DoxyCodeLine{00053\ \ \ \ \ std::vector<Literal>\ conflict\_core;}
+\DoxyCodeLine{00054\ \ \ \ \ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{comment}{//\ LRA\ Simplex\ solver\ components\ (inlined\ from\ LRA\_Solver)}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{struct\ }LRAConstraint\ \{}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ id;}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ std::vector<std::pair<double,\ int>>\ lhs;\ \ \textcolor{comment}{//\ (coefficient,\ var\_id)}}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ rhs;}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ std::string\ op;\ \ \textcolor{comment}{//\ "{}<="{},\ "{}>="{},\ "{}<"{},\ "{}>"{},\ "{}="{},\ "{}!="{}}}
+\DoxyCodeLine{00061\ \ \ \ \ \};}
+\DoxyCodeLine{00062\ \ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ std::vector<LRAConstraint>\ lra\_constraints;}
+\DoxyCodeLine{00064\ \ \ \ \ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{comment}{//\ Tableau\ components}}
+\DoxyCodeLine{00066\ \ \ \ \ std::vector<std::vector<double>>\ tableau;\ \ \textcolor{comment}{//\ Coefficient\ matrix}}
+\DoxyCodeLine{00067\ \ \ \ \ std::vector<EpsilonBound>\ rhs\_column;\ \ \ \ \ \ \textcolor{comment}{//\ RHS\ bounds}}
+\DoxyCodeLine{00068\ \ \ \ \ std::vector<int>\ basis;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Basic\ variable\ in\ each\ row}}
+\DoxyCodeLine{00069\ \ \ \ \ std::vector<double>\ objective;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Objective\ function\ coefficients}}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{int}\ num\_vars;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Total\ number\ of\ variables}}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{int}\ num\_original\_vars;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Original\ problem\ variables}}
+\DoxyCodeLine{00072\ \ \ \ \ std::vector<int>\ row\_to\_constraint;\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Maps\ row\ to\ original\ constraint\_id}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00077\ \ \ \ \ Constraint\ parseConstraintString(\textcolor{keyword}{const}\ std::string\&\ formula);}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{void}\ parseLinearExpression(\textcolor{keyword}{const}\ std::string\&\ expr,\ }
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::map<std::string,\ double>\&\ coefficients,}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\&\ constant,}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ sign);}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{void}\ addLRAConstraint(\textcolor{keywordtype}{int}\ constraint\_id,\ }
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::vector<std::pair<double,\ int>>\&\ lhs,}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ rhs,\ }
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::string\&\ op);}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{void}\ clearLRA();}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{int}\ checkLRA(\textcolor{keyword}{const}\ std::vector<std::pair<int,\ bool>>\&\ active\_constraints);}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{void}\ buildTableau(\textcolor{keyword}{const}\ std::vector<std::pair<int,\ bool>>\&\ active\_constraints);}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{bool}\ phase1();}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{void}\ pivot(\textcolor{keywordtype}{int}\ entering,\ \textcolor{keywordtype}{int}\ leaving\_row);}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordtype}{int}\ selectEntering();}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordtype}{int}\ selectLeaving(\textcolor{keywordtype}{int}\ entering);}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{int}\ findConflictingConstraint();}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00104\ \ \ \ \ \mbox{\hyperlink{classTheoryLinear}{TheoryLinear}}();}
+\DoxyCodeLine{00105\ \ \ \ \ \mbox{\hyperlink{classTheoryLinear}{\string~TheoryLinear}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTheoryLinear_a1e320a0d6f9d22d8dd26f4ac2f372b05}{addLiteral}}(\mbox{\hyperlink{structLiteral}{Literal}}\ lit)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00108\ \ \ \ \ SolverResult\ \mbox{\hyperlink{classTheoryLinear_a4f333f9962d147afcac087d755f566a0}{check}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00109\ \ \ \ \ std::vector<Literal>\ \mbox{\hyperlink{classTheoryLinear_af9388e56a40df237baba20d2ddee36dd}{explain}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTheoryLinear_a8ffd2700241109a2c63714257c2ef38b}{reset}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00111\ \ \ \ \ std::vector<Literal>\ \mbox{\hyperlink{classTheoryLinear_a2d48af91fd457ef0d5ea2bc881db907c}{propagate}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00112\ \ \ \ \ }
+\DoxyCodeLine{00117\ \ \ \ \ \mbox{\hyperlink{structTheoryAtom}{TheoryAtom}}\ \mbox{\hyperlink{classTheoryLinear_a1ea34e87d0c6ef0f0c03077efeb63670}{parseAtom}}(\textcolor{keyword}{const}\ std::string\&\ atom\_str,\ \textcolor{keywordtype}{int}\ var\_id)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTheoryLinear_a100c3e3cbc7fdb9a8f122e168f63a408}{registerConstraint}}(\textcolor{keywordtype}{int}\ var\_id,\ \textcolor{keyword}{const}\ Constraint\&\ constraint);}
+\DoxyCodeLine{00123\ \};}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ THEORY\_LINEAR\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,32 @@
+\doxysection{Theory.\+h}
+\hypertarget{Theory_8h_source}{}\label{Theory_8h_source}\index{Theories/Theory.h@{Theories/Theory.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ THEORY\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ THEORY\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}common.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classTheory}{Theory}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{comment}{//\ Virtual\ destructor\ is\ required\ for\ proper\ memory\ cleanup\ in\ C++}}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classTheory}{\string~Theory}}()\ \{\}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTheory_addda3640fb867f743fba54e6df102430}{addLiteral}}(\mbox{\hyperlink{structLiteral}{Literal}}\ lit)\ =\ 0;}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{virtual}\ SolverResult\ \mbox{\hyperlink{classTheory_aa5fa7953caebeaecd9fe1c83f372d932}{check}}()\ =\ 0;}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{virtual}\ std::vector<Literal>\ \mbox{\hyperlink{classTheory_a6a4eacb66a12987fa0d03d44495bba26}{explain}}()\ =\ 0;}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTheory_ae4112645cbdbd10a7dfb99fdaa325c67}{reset}}()\ =\ 0;}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{virtual}\ std::vector<Literal>\ \mbox{\hyperlink{classTheory_a1c31a50b7fdb0a02e43db29f6a00cd6d}{propagate}}()\ \{}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \{\};\ \textcolor{comment}{//\ Default\ implementation\ returns\ nothing}}
+\DoxyCodeLine{00049\ \ \ \ \ \}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{structTheoryAtom}{TheoryAtom}}\ \mbox{\hyperlink{classTheory_ad3ecf8fe19b9c05adcbc09478bf09aff}{parseAtom}}(\textcolor{keyword}{const}\ std::string\&\ atom\_str,\ \textcolor{keywordtype}{int}\ var\_id)\ =\ 0;}
+\DoxyCodeLine{00060\ \};}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ THEORY\_H}}
+
+\end{DoxyCode}

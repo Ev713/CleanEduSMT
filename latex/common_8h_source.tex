@@ -1,0 +1,38 @@
+\doxysection{common.\+h}
+\hypertarget{common_8h_source}{}\label{common_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ COMMON\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ COMMON\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structLiteral}{Literal}}\ \{}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{int}\ var\_id;\ \ \ \ \ \textcolor{comment}{//\ The\ unique\ ID\ of\ the\ Boolean\ variable}}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{bool}\ is\_pos;\ \ \ \ \textcolor{comment}{//\ True\ if\ the\ literal\ is\ positive\ (x),\ false\ if\ negative\ (!x)}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{comment}{//\ Helper\ to\ negate\ a\ literal\ easily}}
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{structLiteral}{Literal}}\ operator!()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \{var\_id,\ !is\_pos\};}
+\DoxyCodeLine{00019\ \ \ \ \ \}}
+\DoxyCodeLine{00020\ \};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structTheoryAtom}{TheoryAtom}}\ \{}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{int}\ var\_id;}
+\DoxyCodeLine{00029\ \ \ \ \ std::string\ formula;\ \textcolor{comment}{//\ e.g.,\ "{}x1=x2"{}\ or\ "{}2x+3y<5"{}}}
+\DoxyCodeLine{00030\ \};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{enum\ class}\ SolverResult\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ SATISFIABLE,}
+\DoxyCodeLine{00037\ \ \ \ \ UNSATISFIABLE,}
+\DoxyCodeLine{00038\ \ \ \ \ UNKNOWN}
+\DoxyCodeLine{00039\ \};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00045\ \textcolor{keyword}{using\ }Assignment\ =\ std::vector<Literal>;}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{using\ }Clause\ =\ std::vector<Literal>;}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ COMMON\_H}}
+
+\end{DoxyCode}

@@ -11,6 +11,9 @@
 
 class SMT_Solver {
 public:
+    // Expose core components for UML/inspection (user requested)
+    SAT_Solver sat_engine;
+    Theory* theory_engine;
     /**
      * Represents a parsed formula in tree structure
      */
@@ -24,8 +27,6 @@ public:
     };
 
 private:
-    SAT_Solver sat_engine;
-    Theory* theory_engine;
     std::map<int, std::string> atom_map;  // Maps var_id -> theory formula string
     std::map<std::string, int> atom_cache;  // Maps formula_string -> var_id (for reuse)
     int next_var_id;

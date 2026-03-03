@@ -1,0 +1,53 @@
+\doxysection{SAT\+\_\+\+Solver.\+h}
+\hypertarget{SAT__Solver_8h_source}{}\label{SAT__Solver_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}common.h"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <queue>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSAT__Solver}{SAT\_Solver}}\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ \ \ \ \ \mbox{\hyperlink{classSAT__Solver}{SAT\_Solver}}();}
+\DoxyCodeLine{00012\ \ \ \ \ }
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{void}\ setNumVars(\textcolor{keywordtype}{int}\ n);}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{void}\ addClause(\textcolor{keyword}{const}\ Clause\&\ c);}
+\DoxyCodeLine{00015\ \ \ \ \ SolverResult\ solve();}
+\DoxyCodeLine{00016\ \ \ \ \ Assignment\ getAssignment()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{void}\ reset();\ \ \textcolor{comment}{//\ Clear\ assignments\ but\ keep\ clauses}}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{void}\ clear();\ \ \textcolor{comment}{//\ Clear\ everything}}
+\DoxyCodeLine{00019\ \ \ \ \ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{comment}{//\ Random\ formula\ generation}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{static}\ std::string\ generateRandomFormula(\textcolor{keyword}{const}\ std::vector<std::string>\&\ var\_names,\ }
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ num\_clauses,\ }
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ max\_clause\_size,}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ seed\ =\ 0);}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{int}\ num\_vars;}
+\DoxyCodeLine{00028\ \ \ \ \ std::vector<Clause>\ clauses;}
+\DoxyCodeLine{00029\ \ \ \ \ std::vector<int>\ assignment;\ \ \ \ \ \ \ \ \textcolor{comment}{//\ 1\ =\ true,\ -\/1\ =\ false,\ 0\ =\ unassigned}}
+\DoxyCodeLine{00030\ \ \ \ \ std::vector<int>\ decision\_level;\ \ \ \ \textcolor{comment}{//\ Decision\ level\ for\ each\ variable}}
+\DoxyCodeLine{00031\ \ \ \ \ std::vector<int>\ antecedent;\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Clause\ that\ implied\ this\ assignment\ (-\/1\ if\ decision)}}
+\DoxyCodeLine{00032\ \ \ \ \ std::vector<int>\ trail;\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Bug\ 1\ fix:\ Assignment\ trail\ for\ 1-\/UIP\ conflict\ analysis}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ current\_level;}
+\DoxyCodeLine{00034\ \ \ \ \ std::queue<int>\ propagation\_queue;}
+\DoxyCodeLine{00035\ \ \ \ \ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{comment}{//\ Two-\/watched\ literal\ data\ structures}}
+\DoxyCodeLine{00037\ \ \ \ \ std::vector<std::vector<int>>\ watch\_lists;\ \ \textcolor{comment}{//\ watch\_lists[literal\_index]\ =\ list\ of\ clause\ indices}}
+\DoxyCodeLine{00038\ \ \ \ \ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ initWatchLists();}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{int}\ literalToIndex(\textcolor{keywordtype}{int}\ var\_id,\ \textcolor{keywordtype}{bool}\ is\_pos)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{void}\ assignVariable(\textcolor{keywordtype}{int}\ var\_id,\ \textcolor{keywordtype}{bool}\ value,\ \textcolor{keywordtype}{int}\ level,\ \textcolor{keywordtype}{int}\ antecedent\_clause);}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{int}\ evalLiteral(\textcolor{keyword}{const}\ \mbox{\hyperlink{structLiteral}{Literal}}\&\ lit)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{int}\ bcp();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Returns\ -\/1\ if\ no\ conflict,\ else\ conflict\ clause\ index}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{int}\ analyzeConflict(\textcolor{keywordtype}{int}\ conflict\_clause,\ Clause\&\ learned\_clause);\ \ \textcolor{comment}{//\ Returns\ backtrack\ level}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ backtrack(\textcolor{keywordtype}{int}\ level);}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{int}\ decide();}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{bool}\ allAssigned()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00048\ \};}
+
+\end{DoxyCode}

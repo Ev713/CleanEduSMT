@@ -1,0 +1,65 @@
+\doxysection{SMT\+\_\+\+Solver Class Reference}
+\hypertarget{classSMT__Solver}{}\label{classSMT__Solver}\index{SMT\_Solver@{SMT\_Solver}}
+
+
+Collaboration diagram for SMT\+\_\+\+Solver\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=320pt]{classSMT__Solver__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structSMT__Solver_1_1ParsedFormula}{Parsed\+Formula}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classSMT__Solver_aa996789301465c77e59eec0016d389d7}\label{classSMT__Solver_aa996789301465c77e59eec0016d389d7} 
+{\bfseries SMT\+\_\+\+Solver} (\mbox{\hyperlink{classTheory}{Theory}} \texorpdfstring{$\ast$}{*}t)
+\item 
+void \mbox{\hyperlink{classSMT__Solver_a604decf906040e442387148ed518f749}{initialize}} (const std\+::string \&input)
+\item 
+bool \mbox{\hyperlink{classSMT__Solver_a5804a489dc7ade515b2cf23266a36edd}{read\+From\+File}} (const std\+::string \&filename)
+\item 
+Solver\+Result \mbox{\hyperlink{classSMT__Solver_a7babbd9f77d1d80b3fe2c6aed0a8896e}{solve}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classSMT__Solver_a8b4a15350325c81f2a609df4b9e2678a}\label{classSMT__Solver_a8b4a15350325c81f2a609df4b9e2678a} 
+\mbox{\hyperlink{classSAT__Solver}{SAT\+\_\+\+Solver}} {\bfseries sat\+\_\+engine}
+\item 
+\Hypertarget{classSMT__Solver_a8a7ce8416435a5efc53dcd9f357b70df}\label{classSMT__Solver_a8a7ce8416435a5efc53dcd9f357b70df} 
+\mbox{\hyperlink{classTheory}{Theory}} \texorpdfstring{$\ast$}{*} {\bfseries theory\+\_\+engine}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSMT__Solver_a604decf906040e442387148ed518f749}\label{classSMT__Solver_a604decf906040e442387148ed518f749} 
+\index{SMT\_Solver@{SMT\_Solver}!initialize@{initialize}}
+\index{initialize@{initialize}!SMT\_Solver@{SMT\_Solver}}
+\doxysubsubsection{\texorpdfstring{initialize()}{initialize()}}
+{\footnotesize\ttfamily void SMT\+\_\+\+Solver\+::initialize (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{input }\end{DoxyParamCaption})}
+
+Initialize from a string (for direct input or testing). \Hypertarget{classSMT__Solver_a5804a489dc7ade515b2cf23266a36edd}\label{classSMT__Solver_a5804a489dc7ade515b2cf23266a36edd} 
+\index{SMT\_Solver@{SMT\_Solver}!readFromFile@{readFromFile}}
+\index{readFromFile@{readFromFile}!SMT\_Solver@{SMT\_Solver}}
+\doxysubsubsection{\texorpdfstring{readFromFile()}{readFromFile()}}
+{\footnotesize\ttfamily bool SMT\+\_\+\+Solver\+::read\+From\+File (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filename }\end{DoxyParamCaption})}
+
+Read and parse an SMT problem from a file. File format\+: one formula per line, theory atoms embedded. \Hypertarget{classSMT__Solver_a7babbd9f77d1d80b3fe2c6aed0a8896e}\label{classSMT__Solver_a7babbd9f77d1d80b3fe2c6aed0a8896e} 
+\index{SMT\_Solver@{SMT\_Solver}!solve@{solve}}
+\index{solve@{solve}!SMT\_Solver@{SMT\_Solver}}
+\doxysubsubsection{\texorpdfstring{solve()}{solve()}}
+{\footnotesize\ttfamily Solver\+Result SMT\+\_\+\+Solver\+::solve (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Main solve routine -\/ coordinates SAT and \doxylink{classTheory}{Theory} solvers. 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+SMT\+\_\+\+Solver.\+h\item 
+SMT\+\_\+\+Solver.\+cpp\end{DoxyCompactItemize}

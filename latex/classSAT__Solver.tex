@@ -1,0 +1,45 @@
+\doxysection{SAT\+\_\+\+Solver Class Reference}
+\hypertarget{classSAT__Solver}{}\label{classSAT__Solver}\index{SAT\_Solver@{SAT\_Solver}}
+
+
+Collaboration diagram for SAT\+\_\+\+Solver\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=215pt]{classSAT__Solver__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classSAT__Solver_a2b4c3f12974249523ca6afd23a38d7ec}\label{classSAT__Solver_a2b4c3f12974249523ca6afd23a38d7ec} 
+void {\bfseries set\+Num\+Vars} (int n)
+\item 
+\Hypertarget{classSAT__Solver_a3128bd2867d9aecb4a4afe422058cd02}\label{classSAT__Solver_a3128bd2867d9aecb4a4afe422058cd02} 
+void {\bfseries add\+Clause} (const Clause \&c)
+\item 
+\Hypertarget{classSAT__Solver_ada242ce5e729c76cb089f59ebcf46ea3}\label{classSAT__Solver_ada242ce5e729c76cb089f59ebcf46ea3} 
+Solver\+Result {\bfseries solve} ()
+\item 
+\Hypertarget{classSAT__Solver_a38c45748a4acd85f4a4f1ce52cd7efc4}\label{classSAT__Solver_a38c45748a4acd85f4a4f1ce52cd7efc4} 
+Assignment {\bfseries get\+Assignment} () const
+\item 
+\Hypertarget{classSAT__Solver_aff504d6a3219ea12dce1c81ed25db20d}\label{classSAT__Solver_aff504d6a3219ea12dce1c81ed25db20d} 
+void {\bfseries reset} ()
+\item 
+\Hypertarget{classSAT__Solver_a4ace7e615c5898a91b635188ec944982}\label{classSAT__Solver_a4ace7e615c5898a91b635188ec944982} 
+void {\bfseries clear} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classSAT__Solver_a60abf43fd6b3e13d1f5b8f14d6354593}\label{classSAT__Solver_a60abf43fd6b3e13d1f5b8f14d6354593} 
+static std\+::string {\bfseries generate\+Random\+Formula} (const std\+::vector$<$ std\+::string $>$ \&var\+\_\+names, int num\+\_\+clauses, int max\+\_\+clause\+\_\+size, unsigned int seed=0)
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+SAT\+\_\+\+Solver.\+h\item 
+SAT\+\_\+\+Solver.\+cpp\end{DoxyCompactItemize}

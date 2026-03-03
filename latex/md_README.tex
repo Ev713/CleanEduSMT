@@ -1,0 +1,155 @@
+\chapter{Clean\+Edu\+SMT}
+\hypertarget{md_README}{}\label{md_README}\index{CleanEduSMT@{CleanEduSMT}}
+\label{md_README_autotoc_md0}%
+\Hypertarget{md_README_autotoc_md0}%
+ A clean educational SMT (Satisfiability Modulo Theories) solver implementation in C++.\hypertarget{md_README_autotoc_md1}{}\doxysection{\texorpdfstring{Overview}{Overview}}\label{md_README_autotoc_md1}
+This project implements a DPLL(\+T)-\/based SMT solver with support for multiple theories\+:
+\begin{DoxyItemize}
+\item {\bfseries{Boolean satisfiability}} (SAT) with CDCL (Conflict-\/\+Driven Clause Learning)
+\item {\bfseries{\doxylink{classTheory}{Theory} of Equality}} with union-\/find
+\item {\bfseries{Linear Real Arithmetic}} (LRA) with Simplex algorithm
+\item {\bfseries{String theory}} with Z3-\/str word equation solving
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md2}{}\doxysection{\texorpdfstring{Architecture}{Architecture}}\label{md_README_autotoc_md2}
+
+\begin{DoxyItemize}
+\item {\bfseries{SAT Solver}}\+: CDCL with two-\/watched literals, 1-\/UIP conflict analysis, and trail-\/based backtracking
+\item {\bfseries{SMT Solver}}\+: {\bfseries{Tseitin encoding}} converts arbitrary boolean formulas to CNF for CDCL
+\item {\bfseries{\doxylink{classTheory}{Theory} Solvers}}\+: Modular theory implementations using lazy SMT approach
+\item {\bfseries{\doxylink{classTheory}{Theory} Integration}}\+: Blocking clauses prevent invalid theory assignments
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md3}{}\doxysection{\texorpdfstring{Components}{Components}}\label{md_README_autotoc_md3}
+\hypertarget{md_README_autotoc_md4}{}\doxysubsection{\texorpdfstring{Core Solver}{Core Solver}}\label{md_README_autotoc_md4}
+
+\begin{DoxyItemize}
+\item {\ttfamily \doxylink{SAT__Solver_8h_source}{SAT\+\_\+\+Solver.\+h}/cpp} -\/ CDCL-\/based SAT solver
+\item {\ttfamily \doxylink{SMT__Solver_8h_source}{SMT\+\_\+\+Solver.\+h}/cpp} -\/ Main SMT solver with Tseitin encoding for CNF conversion
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md5}{}\doxysubsection{\texorpdfstring{Theories}{Theories}}\label{md_README_autotoc_md5}
+
+\begin{DoxyItemize}
+\item {\ttfamily \doxylink{Theory_8h_source}{Theories/\+Theory.\+h}} -\/ Abstract theory interface
+\item {\ttfamily \doxylink{TheoryEquality_8h_source}{Theories/\+Theory\+Equality.\+h}/cpp} -\/ Equality theory with union-\/find
+\item {\ttfamily \doxylink{TheoryLinear_8h_source}{Theories/\+Theory\+Linear.\+h}/cpp} -\/ Linear arithmetic parser
+\item {\ttfamily Theories/\+LRA\+\_\+\+Solver.\+h/cpp} -\/ Simplex-\/based LRA decision procedure
+\item {\ttfamily \doxylink{TheoryStrings_8h_source}{Theories/\+Theory\+Strings.\+h}/cpp} -\/ String theory with Z3-\/str algorithm
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md6}{}\doxysection{\texorpdfstring{Key Features}{Key Features}}\label{md_README_autotoc_md6}
+\hypertarget{md_README_autotoc_md7}{}\doxysubsection{\texorpdfstring{Tseitin Encoding (\+NEW!)}{Tseitin Encoding (NEW!)}}\label{md_README_autotoc_md7}
+The SMT solver now implements {\bfseries{Tseitin encoding}} to convert arbitrary boolean formulas to CNF\+:
+\begin{DoxyItemize}
+\item Handles {\ttfamily (and ...)}, {\ttfamily (or ...)}, {\ttfamily (not ...)} operators
+\item Atom caching ensures duplicate theory atoms use the same variable
+\item Generates equisatisfiable CNF with linear size growth O(n)
+\item See TSEITIN\+\_\+\+ENCODING.md for detailed explanation
+\end{DoxyItemize}
+
+{\bfseries{Why it matters}}\+: CDCL is fundamentally a CNF algorithm. Without CNF conversion, the SAT solver would have zero clauses and return trivially satisfiable results. Tseitin encoding enables proper boolean structure checking.\hypertarget{md_README_autotoc_md8}{}\doxysubsection{\texorpdfstring{LRA Solver}{LRA Solver}}\label{md_README_autotoc_md8}
+
+\begin{DoxyItemize}
+\item Simplex algorithm with Phase 1 feasibility
+\item Epsilon bounds for strict inequalities (q + k·ε representation)
+\item Support for unrestricted real variables (x = x⁺ -\/ x⁻ decomposition)
+\item Handles {\ttfamily \texorpdfstring{$<$}{<}}, {\ttfamily \texorpdfstring{$<$}{<}=}, {\ttfamily \texorpdfstring{$>$}{>}}, {\ttfamily \texorpdfstring{$>$}{>}=}, {\ttfamily =}, {\ttfamily !=} operators
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md9}{}\doxysubsection{\texorpdfstring{String Theory}{String Theory}}\label{md_README_autotoc_md9}
+
+\begin{DoxyItemize}
+\item Z3-\/str algorithm for word equation solving
+\item Reduction rules\+: HEAD-\/\+CONST-\/\+RMV, TAIL-\/\+CONST-\/\+RMV, CONCRETIZE, SPLIT
+\item Admissibility guards prevent infinite splitting
+\item Var\+Meta tracking for termination
+\item Handles concatenation, variables, and string constants
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md10}{}\doxysubsection{\texorpdfstring{SAT Solver}{SAT Solver}}\label{md_README_autotoc_md10}
+
+\begin{DoxyItemize}
+\item Two-\/watched literal propagation
+\item 1-\/UIP conflict analysis ~\newline
+
+\item Trail-\/based assignment tracking
+\item Unit clause propagation
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md11}{}\doxysubsection{\texorpdfstring{Theory of Equality}{Theory of Equality}}\label{md_README_autotoc_md11}
+
+\begin{DoxyItemize}
+\item Union-\/find with path compression
+\item Efficient transitivity checking
+\item Conflict explanation generation
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md12}{}\doxysubsection{\texorpdfstring{Random Formula Generation}{Random Formula Generation}}\label{md_README_autotoc_md12}
+All solvers support reproducible random formula generation with configurable parameters\+:
+\begin{DoxyItemize}
+\item {\ttfamily SAT\+\_\+\+Solver\+::generate\+Random\+Formula()} -\/ Random CNF formulas
+\item {\ttfamily Theory\+Equality\+::generate\+Random\+Formula()} -\/ Equality/disequality constraints
+\item {\ttfamily Theory\+Linear\+::generate\+Random\+Formula()} -\/ Linear arithmetic constraints
+\item {\ttfamily Theory\+Strings\+::generate\+Random\+Formula()} -\/ Word equations
+\item {\ttfamily SMT\+\_\+\+Solver\+::generate\+Random\+Formula()} -\/ Combined boolean + theory formulas
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md13}{}\doxysection{\texorpdfstring{Building}{Building}}\label{md_README_autotoc_md13}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ Build\ Tseitin\ encoding\ test}
+\DoxyCodeLine{g++\ -\/std=c++17\ -\/o\ test\_tseitin\ test\_tseitin.cpp\ SMT\_Solver.cpp\ SAT\_Solver.cpp\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Theories/TheoryEquality.cpp\ -\/I.}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Build\ LRA\ tests}
+\DoxyCodeLine{g++\ -\/std=c++17\ -\/o\ test\_lra\_decision\ test\_lra\_decision.cpp\ Theories/LRA\_Solver.cpp\ -\/I.}
+\DoxyCodeLine{g++\ -\/std=c++17\ -\/o\ test\_linear\_parser\ test\_linear\_parser.cpp\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Theories/TheoryLinear.cpp\ Theories/LRA\_Solver.cpp\ -\/I.}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Build\ string\ theory\ test}
+\DoxyCodeLine{g++\ -\/std=c++17\ -\/o\ test\_strings\ test\_strings.cpp\ Theories/TheoryStrings.cpp\ -\/I.}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Build\ random\ generation\ test}
+\DoxyCodeLine{g++\ -\/std=c++17\ -\/o\ test\_random\ test\_random\_generators.cpp\ SAT\_Solver.cpp\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Theories/TheoryEquality.cpp\ Theories/TheoryLinear.cpp\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ Theories/LRA\_Solver.cpp\ Theories/TheoryStrings.cpp\ SMT\_Solver.cpp\ -\/I.}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Run\ tests}
+\DoxyCodeLine{./test\_tseitin\ \ \ \ \ \ \#\ Tseitin\ encoding\ +\ SMT\ integration}
+\DoxyCodeLine{./test\_lra\_decision\ \#\ LRA\ Simplex\ algorithm}
+\DoxyCodeLine{./test\_strings\ \ \ \ \ \ \#\ String\ theory\ Z3-\/str\ algorithm}
+\DoxyCodeLine{./test\_random\ \ \ \ \ \ \ \#\ Random\ formula\ generation}
+
+\end{DoxyCode}
+\hypertarget{md_README_autotoc_md14}{}\doxysection{\texorpdfstring{Algorithm Details}{Algorithm Details}}\label{md_README_autotoc_md14}
+{\bfseries{DPLL(\+T) Framework\+:}}
+\begin{DoxyEnumerate}
+\item SAT solver finds boolean assignment
+\item \doxylink{classTheory}{Theory} solvers validate assignment
+\item If theory conflict, add blocking clause
+\item Repeat until SAT+valid or UNSAT
+\end{DoxyEnumerate}
+
+{\bfseries{Tseitin Encoding\+:}}
+\begin{DoxyItemize}
+\item Converts arbitrary boolean formulas to CNF
+\item Allocates fresh variables for subformulas
+\item Adds biconditional clauses for equivalence
+\item Atom caching ensures consistency
+\item Linear size growth O(n) for n operators
+\end{DoxyItemize}
+
+{\bfseries{LRA Simplex\+:}}
+\begin{DoxyItemize}
+\item Converts inequalities to tableau form with slack variables
+\item Phase 1\+: Adds artificial variables for infeasible rows
+\item Pivoting with proper epsilon coefficient scaling
+\item Lexicographic comparison for strict inequalities
+\item Unrestricted variables via x = x⁺ -\/ x⁻ decomposition
+\end{DoxyItemize}
+
+{\bfseries{String \doxylink{classTheory}{Theory} Z3-\/str\+:}}
+\begin{DoxyItemize}
+\item Worklist-\/driven reduction algorithm
+\item Flattens word equations into canonical form
+\item Applies reduction rules until fixpoint
+\item Generates split options for variables
+\item Admissibility checks prevent cyclic splitting
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md15}{}\doxysection{\texorpdfstring{Testing}{Testing}}\label{md_README_autotoc_md15}
+Test files demonstrate various capabilities\+:
+\begin{DoxyItemize}
+\item {\ttfamily test\+\_\+tseitin.\+cpp} -\/ Tseitin encoding and SMT integration (6 tests)
+\item {\ttfamily test\+\_\+lra\+\_\+decision.\+cpp} -\/ LRA feasibility tests
+\item {\ttfamily test\+\_\+linear\+\_\+parser.\+cpp} -\/ Constraint parsing tests
+\item {\ttfamily test\+\_\+strings.\+cpp} -\/ String theory word equations (12 tests)
+\item {\ttfamily test\+\_\+random\+\_\+generators.\+cpp} -\/ Random formula generation for all solvers
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md16}{}\doxysection{\texorpdfstring{Documentation}{Documentation}}\label{md_README_autotoc_md16}
+
+\begin{DoxyItemize}
+\item TSEITIN\+\_\+\+ENCODING.md -\/ Detailed Tseitin encoding explanation
+\item TSEITIN\+\_\+\+IMPLEMENTATION\+\_\+\+SUMMARY.md -\/ Implementation summary
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md17}{}\doxysection{\texorpdfstring{License}{License}}\label{md_README_autotoc_md17}
+Educational project for learning SMT solver internals. 

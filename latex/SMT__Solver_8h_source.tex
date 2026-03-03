@@ -1,0 +1,56 @@
+\doxysection{SMT\+\_\+\+Solver.\+h}
+\hypertarget{SMT__Solver_8h_source}{}\label{SMT__Solver_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SMT\_SOLVER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SMT\_SOLVER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}common.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}Theories/Theory.h"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}SAT\_Solver.h"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <ctime>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSMT__Solver}{SMT\_Solver}}\ \{}
+\DoxyCodeLine{00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{comment}{//\ Expose\ core\ components\ for\ UML/inspection\ (user\ requested)}}
+\DoxyCodeLine{00015\ \ \ \ \ \mbox{\hyperlink{classSAT__Solver}{SAT\_Solver}}\ sat\_engine;}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{classTheory}{Theory}}*\ theory\_engine;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structSMT__Solver_1_1ParsedFormula}{ParsedFormula}}\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ std::string\ op;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Operator:\ "{}and"{},\ "{}or"{},\ "{}not"{},\ "{}="{}}}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ is\_theory\_atom;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ if\ this\ is\ a\ theory\ atom\ (=)}}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ std::vector<std::string>\ args;\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ For\ theory\ atoms:\ the\ terms}}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ std::vector<ParsedFormula>\ subformulas;\ \ \textcolor{comment}{//\ For\ boolean\ ops:\ nested\ formulas}}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structSMT__Solver_1_1ParsedFormula}{ParsedFormula}}()\ :\ is\_theory\_atom(\textcolor{keyword}{false})\ \{\}}
+\DoxyCodeLine{00027\ \ \ \ \ \};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00030\ \ \ \ \ std::map<int,\ std::string>\ atom\_map;\ \ \textcolor{comment}{//\ Maps\ var\_id\ -\/>\ theory\ formula\ string}}
+\DoxyCodeLine{00031\ \ \ \ \ std::map<std::string,\ int>\ atom\_cache;\ \ \textcolor{comment}{//\ Maps\ formula\_string\ -\/>\ var\_id\ (for\ reuse)}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ next\_var\_id;}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00037\ \ \ \ \ std::string\ preprocessInput(\textcolor{keyword}{const}\ std::string\&\ input);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00042\ \ \ \ \ std::string\ nextToken(\textcolor{keyword}{const}\ std::string\&\ str,\ \textcolor{keywordtype}{size\_t}\&\ pos);}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00047\ \ \ \ \ \mbox{\hyperlink{structSMT__Solver_1_1ParsedFormula}{ParsedFormula}}\ parseExpression(\textcolor{keyword}{const}\ std::string\&\ str,\ \textcolor{keywordtype}{size\_t}\&\ pos);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00053\ \ \ \ \ \mbox{\hyperlink{structLiteral}{Literal}}\ tseitin(\textcolor{keyword}{const}\ \mbox{\hyperlink{structSMT__Solver_1_1ParsedFormula}{ParsedFormula}}\&\ formula);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00058\ \ \ \ \ std::string\ formulaToAtomString(\textcolor{keyword}{const}\ \mbox{\hyperlink{structSMT__Solver_1_1ParsedFormula}{ParsedFormula}}\&\ formula)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00061\ \ \ \ \ \mbox{\hyperlink{classSMT__Solver}{SMT\_Solver}}(\mbox{\hyperlink{classTheory}{Theory}}*\ t);}
+\DoxyCodeLine{00062\ \ \ \ \ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSMT__Solver_a604decf906040e442387148ed518f749}{initialize}}(\textcolor{keyword}{const}\ std::string\&\ input);}
+\DoxyCodeLine{00067\ \ \ \ \ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classSMT__Solver_a5804a489dc7ade515b2cf23266a36edd}{readFromFile}}(\textcolor{keyword}{const}\ std::string\&\ filename);}
+\DoxyCodeLine{00073\ \ \ \ \ }
+\DoxyCodeLine{00077\ \ \ \ \ SolverResult\ \mbox{\hyperlink{classSMT__Solver_a7babbd9f77d1d80b3fe2c6aed0a8896e}{solve}}();}
+\DoxyCodeLine{00078\ \};}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

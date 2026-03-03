@@ -1,0 +1,51 @@
+\doxysection{Theory\+Equality.\+h}
+\hypertarget{TheoryEquality_8h_source}{}\label{TheoryEquality_8h_source}\index{Theories/TheoryEquality.h@{Theories/TheoryEquality.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ THEORY\_EQUALITY\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ THEORY\_EQUALITY\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}Theory.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classTheoryEquality}{TheoryEquality}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classTheory}{Theory}}\ \{}
+\DoxyCodeLine{00015\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{comment}{//\ Union-\/Find\ data\ structure}}
+\DoxyCodeLine{00017\ \ \ \ \ std::map<std::string,\ std::string>\ parent;\ \ \textcolor{comment}{//\ Maps\ term\ to\ its\ parent}}
+\DoxyCodeLine{00018\ \ \ \ \ std::map<std::string,\ int>\ rank;\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ For\ union\ by\ rank}}
+\DoxyCodeLine{00019\ \ \ \ \ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{comment}{//\ Current\ assignment\ of\ equality\ literals}}
+\DoxyCodeLine{00021\ \ \ \ \ std::vector<Literal>\ current\_literals;}
+\DoxyCodeLine{00022\ \ \ \ \ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{comment}{//\ Mapping\ from\ var\_id\ to\ the\ equality\ it\ represents}}
+\DoxyCodeLine{00024\ \ \ \ \ std::map<int,\ std::pair<std::string,\ std::string>>\ equality\_map;\ \ \textcolor{comment}{//\ var\_id\ -\/>\ (term1,\ term2)}}
+\DoxyCodeLine{00025\ \ \ \ \ std::map<int,\ bool>\ literal\_values;\ \ \textcolor{comment}{//\ var\_id\ -\/>\ is\_positive\ (true\ for\ equality,\ false\ for\ disequality)}}
+\DoxyCodeLine{00026\ \ \ \ \ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ For\ conflict\ explanation}}
+\DoxyCodeLine{00028\ \ \ \ \ std::vector<Literal>\ conflict\_core;}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00033\ \ \ \ \ std::string\ find(\textcolor{keyword}{const}\ std::string\&\ term);}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ unionSets(\textcolor{keyword}{const}\ std::string\&\ term1,\ \textcolor{keyword}{const}\ std::string\&\ term2);}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{bool}\ areEqual(\textcolor{keyword}{const}\ std::string\&\ term1,\ \textcolor{keyword}{const}\ std::string\&\ term2);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00041\ \ \ \ \ std::pair<std::string,\ std::string>\ parseEqualityString(\textcolor{keyword}{const}\ std::string\&\ formula);}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{classTheoryEquality}{TheoryEquality}}();}
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{classTheoryEquality}{\string~TheoryEquality}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTheoryEquality_a1fad27dc29575ec7b39e792dd7314938}{addLiteral}}(\mbox{\hyperlink{structLiteral}{Literal}}\ lit)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00048\ \ \ \ \ SolverResult\ \mbox{\hyperlink{classTheoryEquality_a7d7a516da7c0ff65688606c13f83350b}{check}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00049\ \ \ \ \ std::vector<Literal>\ \mbox{\hyperlink{classTheoryEquality_ad7ae223bdabbd8ca9eee3b3cebfd9c39}{explain}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTheoryEquality_a34dcd76b6d7f69e468b2ab1b8b2d130f}{reset}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00051\ \ \ \ \ }
+\DoxyCodeLine{00056\ \ \ \ \ \mbox{\hyperlink{structTheoryAtom}{TheoryAtom}}\ \mbox{\hyperlink{classTheoryEquality_a1781826b162865dc1e7f7717c1d0f940}{parseAtom}}(\textcolor{keyword}{const}\ std::string\&\ atom\_str,\ \textcolor{keywordtype}{int}\ var\_id)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTheoryEquality_a8da20fb9fe0854e524e85fca360ed5eb}{registerEquality}}(\textcolor{keywordtype}{int}\ var\_id,\ \textcolor{keyword}{const}\ std::string\&\ term1,\ \textcolor{keyword}{const}\ std::string\&\ term2);}
+\DoxyCodeLine{00063\ \};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ THEORY\_EQUALITY\_H}}
+
+\end{DoxyCode}

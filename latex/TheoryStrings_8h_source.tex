@@ -1,0 +1,163 @@
+\doxysection{Theory\+Strings.\+h}
+\hypertarget{TheoryStrings_8h_source}{}\label{TheoryStrings_8h_source}\index{Theories/TheoryStrings.h@{Theories/TheoryStrings.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ THEORY\_STRINGS\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ THEORY\_STRINGS\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}Theory.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classTheoryStrings}{TheoryStrings}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classTheory}{Theory}}\ \{}
+\DoxyCodeLine{00017\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structTheoryStrings_1_1StringTerm}{StringTerm}}\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ Type\ \{\ CONSTANT,\ VARIABLE\ \};}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ Type\ type;}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ std::string\ value;\ \ \textcolor{comment}{//\ The\ constant\ string\ or\ variable\ name}}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structTheoryStrings_1_1StringTerm}{StringTerm}}(Type\ t,\ \textcolor{keyword}{const}\ std::string\&\ v)\ :\ type(t),\ value(v)\ \{\}}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ isConstant()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ type\ ==\ CONSTANT;\ \}}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ isVariable()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ type\ ==\ VARIABLE;\ \}}
+\DoxyCodeLine{00032\ \ \ \ \ \};}
+\DoxyCodeLine{00033\ \ \ \ \ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ =\ std::vector<StringTerm>;}
+\DoxyCodeLine{00039\ \ \ \ \ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structTheoryStrings_1_1WordEquation}{WordEquation}}\ \{}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ var\_id;\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Boolean\ variable\ ID\ from\ SAT\ solver}}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ is\_negated;\ \ \ \ \textcolor{comment}{//\ True\ if\ this\ represents\ the\ negation\ of\ the\ equation}}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ lhs;\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Left-\/hand\ side\ word}}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ rhs;\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Right-\/hand\ side\ word}}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structTheoryStrings_1_1WordEquation}{WordEquation}}()\ :\ var\_id(-\/1),\ is\_negated(\textcolor{keyword}{false})\ \{\}}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structTheoryStrings_1_1WordEquation}{WordEquation}}(\textcolor{keywordtype}{int}\ vid,\ \textcolor{keywordtype}{bool}\ neg,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ l,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ r)\ }
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ :\ var\_id(vid),\ is\_negated(neg),\ lhs(l),\ rhs(r)\ \{\}}
+\DoxyCodeLine{00053\ \ \ \ \ \};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \mbox{\hyperlink{classTheoryStrings}{TheoryStrings}}();}
+\DoxyCodeLine{00056\ \ \ \ \ \mbox{\hyperlink{classTheoryStrings}{\string~TheoryStrings}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{comment}{//\ Theory\ interface\ implementation}}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTheoryStrings_a567802a3de462b5d0e9f1dd43f50da9b}{addLiteral}}(\mbox{\hyperlink{structLiteral}{Literal}}\ lit)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00060\ \ \ \ \ SolverResult\ \mbox{\hyperlink{classTheoryStrings_a30e78831ca635c8617a34579ff2b149e}{check}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00061\ \ \ \ \ std::vector<Literal>\ \mbox{\hyperlink{classTheoryStrings_a6b0b44b99bcfa19e15ae683591cfde88}{explain}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTheoryStrings_a66d46be628bf7546388c8310468d38a2}{reset}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00063\ \ \ \ \ std::vector<Literal>\ \mbox{\hyperlink{classTheoryStrings_a65533ec63d145a0624e62f0ca824422e}{propagate}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00064\ \ \ \ \ \mbox{\hyperlink{structTheoryAtom}{TheoryAtom}}\ \mbox{\hyperlink{classTheoryStrings_a1bd32f75ed29c0c9e59471d1bdeb2c61}{parseAtom}}(\textcolor{keyword}{const}\ std::string\&\ atom\_str,\ \textcolor{keywordtype}{int}\ var\_id)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{comment}{//\ String\ theory\ specific\ methods}}
+\DoxyCodeLine{00071\ \ \ \ \ std::vector<WordEquation>\ \mbox{\hyperlink{classTheoryStrings_a5b57f8d2b60f1c7a53f92cda1413636a}{getEquations}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00072\ \ \ \ \ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTheoryStrings_abf6f1961310df856115c1bec1ce036cb}{printState}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{comment}{//\ Maps\ var\_id\ to\ the\ parsed\ word\ equation}}
+\DoxyCodeLine{00081\ \ \ \ \ std::map<int,\ WordEquation>\ registered\_equations;}
+\DoxyCodeLine{00082\ \ \ \ \ }
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{comment}{//\ Currently\ active\ literals\ (what\ the\ SAT\ solver\ has\ assigned)}}
+\DoxyCodeLine{00084\ \ \ \ \ std::vector<Literal>\ current\_literals;}
+\DoxyCodeLine{00085\ \ \ \ \ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{comment}{//\ Conflict\ explanation\ (populated\ when\ check()\ returns\ UNSATISFIABLE)}}
+\DoxyCodeLine{00087\ \ \ \ \ std::vector<Literal>\ conflict\_core;}
+\DoxyCodeLine{00088\ \ \ \ \ }
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{comment}{//\ =====\ Z3-\/str\ Algorithm\ State\ =====}}
+\DoxyCodeLine{00090\ \ \ \ \ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keyword}{struct\ }VarMeta\ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ std::string\ original;\ \ \ \ \ \ \ \textcolor{comment}{//\ VAR(x):\ original\ variable\ this\ was\ split\ from}}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ std::string\ split\_inducer;\ \ \textcolor{comment}{//\ Variable\ that\ caused\ the\ split}}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ VarMeta()\ :\ original(\textcolor{stringliteral}{"{}"{}}),\ split\_inducer(\textcolor{stringliteral}{"{}"{}})\ \{\}}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ VarMeta(\textcolor{keyword}{const}\ std::string\&\ orig,\ \textcolor{keyword}{const}\ std::string\&\ inducer)\ }
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ :\ original(orig),\ split\_inducer(inducer)\ \{\}}
+\DoxyCodeLine{00101\ \ \ \ \ \};}
+\DoxyCodeLine{00102\ \ \ \ \ }
+\DoxyCodeLine{00103\ \ \ \ \ std::map<std::string,\ VarMeta>\ var\_meta;}
+\DoxyCodeLine{00104\ \ \ \ \ }
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{comment}{//\ Union-\/find\ for\ equivalence\ classes}}
+\DoxyCodeLine{00106\ \ \ \ \ std::map<std::string,\ std::string>\ uf\_parent;}
+\DoxyCodeLine{00107\ \ \ \ \ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{//\ Work\ queue\ for\ reduction}}
+\DoxyCodeLine{00109\ \ \ \ \ std::vector<WordEquation>\ worklist;}
+\DoxyCodeLine{00110\ \ \ \ \ }
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{comment}{//\ Solved\ variables\ (variable\ -\/>\ concrete\ string\ value)}}
+\DoxyCodeLine{00112\ \ \ \ \ std::map<std::string,\ std::string>\ solved\_vars;}
+\DoxyCodeLine{00113\ \ \ \ \ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{comment}{//\ Free\ variables\ (no\ constraints)}}
+\DoxyCodeLine{00115\ \ \ \ \ std::set<std::string>\ free\_vars;}
+\DoxyCodeLine{00116\ \ \ \ \ }
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{comment}{//\ Fresh\ variable\ counter}}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordtype}{int}\ fresh\_counter;}
+\DoxyCodeLine{00119\ \ \ \ \ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{comment}{//\ =====\ Z3-\/str\ Algorithm\ Functions\ =====}}
+\DoxyCodeLine{00121\ \ \ \ \ }
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keyword}{enum}\ ReductionResult\ \{\ CONFLICT,\ PROGRESS,\ DONE\ \};}
+\DoxyCodeLine{00123\ \ \ \ \ }
+\DoxyCodeLine{00127\ \ \ \ \ SolverResult\ reduce\_all();}
+\DoxyCodeLine{00128\ \ \ \ \ }
+\DoxyCodeLine{00132\ \ \ \ \ ReductionResult\ reduce(\mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ lhs,\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ rhs);}
+\DoxyCodeLine{00133\ \ \ \ \ }
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keyword}{struct\ }SplitOption\ \{}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ head;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Left\ part\ (Yh)}}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ tail;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Right\ part\ (Yt)}}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ WordEquation\ constraint;\ \ \textcolor{comment}{//\ Additional\ constraint\ (e.g.,\ y1·y2\ =\ y)}}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ SplitOption(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ h,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ t,\ \textcolor{keyword}{const}\ WordEquation\&\ c)}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ :\ head(h),\ tail(t),\ constraint(c)\ \{\}}
+\DoxyCodeLine{00144\ \ \ \ \ \};}
+\DoxyCodeLine{00145\ \ \ \ \ }
+\DoxyCodeLine{00146\ \ \ \ \ std::vector<SplitOption>\ split(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ w);}
+\DoxyCodeLine{00147\ \ \ \ \ std::vector<SplitOption>\ recSplit(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ left,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ right);}
+\DoxyCodeLine{00148\ \ \ \ \ }
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{bool}\ admissible(\textcolor{keyword}{const}\ std::string\&\ x\_var,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ yh);}
+\DoxyCodeLine{00153\ \ \ \ \ }
+\DoxyCodeLine{00157\ \ \ \ \ std::string\ freshVar(\textcolor{keyword}{const}\ std::string\&\ y,\ \textcolor{keyword}{const}\ std::string\&\ inducer);}
+\DoxyCodeLine{00158\ \ \ \ \ }
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{void}\ propagateConcretization(\textcolor{keyword}{const}\ std::string\&\ var,\ \textcolor{keyword}{const}\ std::string\&\ value);}
+\DoxyCodeLine{00163\ \ \ \ \ }
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{keywordtype}{void}\ identifyFreeVars();}
+\DoxyCodeLine{00168\ \ \ \ \ }
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{keywordtype}{void}\ assignFreeVars();}
+\DoxyCodeLine{00173\ \ \ \ \ }
+\DoxyCodeLine{00177\ \ \ \ \ std::string\ uf\_find(\textcolor{keyword}{const}\ std::string\&\ key);}
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{keywordtype}{void}\ uf\_union(\textcolor{keyword}{const}\ std::string\&\ a,\ \textcolor{keyword}{const}\ std::string\&\ b);}
+\DoxyCodeLine{00179\ \ \ \ \ }
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{comment}{//\ =====\ Helper\ Functions\ =====}}
+\DoxyCodeLine{00181\ \ \ \ \ }
+\DoxyCodeLine{00185\ \ \ \ \ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ flatten(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ w);}
+\DoxyCodeLine{00186\ \ \ \ \ }
+\DoxyCodeLine{00190\ \ \ \ \ std::string\ wordKey(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ w)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00191\ \ \ \ \ }
+\DoxyCodeLine{00195\ \ \ \ \ std::string\ evaluateWord(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ w,\ \textcolor{keyword}{const}\ std::map<std::string,\ std::string>\&\ assignments)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00196\ \ \ \ \ }
+\DoxyCodeLine{00200\ \ \ \ \ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ substituteVar(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ w,\ \textcolor{keyword}{const}\ std::string\&\ var,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ replacement);}
+\DoxyCodeLine{00201\ \ \ \ \ }
+\DoxyCodeLine{00205\ \ \ \ \ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ wordFromConstant(\textcolor{keyword}{const}\ std::string\&\ s);}
+\DoxyCodeLine{00206\ \ \ \ \ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ wordFromVariable(\textcolor{keyword}{const}\ std::string\&\ v);}
+\DoxyCodeLine{00207\ \ \ \ \ }
+\DoxyCodeLine{00211\ \ \ \ \ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ concat(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ a,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ b);}
+\DoxyCodeLine{00212\ \ \ \ \ }
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keywordtype}{bool}\ wordIsEmpty(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ w)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00217\ \ \ \ \ }
+\DoxyCodeLine{00221\ \ \ \ \ \textcolor{keywordtype}{bool}\ wordIsSingleVar(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ w,\ std::string\&\ varname)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00222\ \ \ \ \ }
+\DoxyCodeLine{00226\ \ \ \ \ \textcolor{keywordtype}{bool}\ wordIsSingleConst(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ w,\ std::string\&\ constval)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00227\ \ \ \ \ }
+\DoxyCodeLine{00231\ \ \ \ \ std::string\ commonPrefix(\textcolor{keyword}{const}\ std::string\&\ s1,\ \textcolor{keyword}{const}\ std::string\&\ s2)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00232\ \ \ \ \ }
+\DoxyCodeLine{00236\ \ \ \ \ std::string\ commonSuffix(\textcolor{keyword}{const}\ std::string\&\ s1,\ \textcolor{keyword}{const}\ std::string\&\ s2)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00237\ \ \ \ \ }
+\DoxyCodeLine{00242\ \ \ \ \ std::pair<Word,\ Word>\ parseWordEquation(\textcolor{keyword}{const}\ std::string\&\ equation\_str);}
+\DoxyCodeLine{00243\ \ \ \ \ }
+\DoxyCodeLine{00248\ \ \ \ \ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\ parseWord(\textcolor{keyword}{const}\ std::string\&\ word\_str);}
+\DoxyCodeLine{00249\ \ \ \ \ }
+\DoxyCodeLine{00253\ \ \ \ \ std::string\ wordToString(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}}\&\ word)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00254\ \};}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ THEORY\_STRINGS\_H}}
+
+\end{DoxyCode}

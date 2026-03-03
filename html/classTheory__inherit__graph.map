@@ -1,0 +1,9 @@
+<map id="Theory" name="Theory">
+<area shape="rect" id="Node000001" title=" " alt="" coords="179,5,276,191"/>
+<area shape="rect" id="Node000002" href="$classTheoryEquality.html" title=" " alt="" coords="5,259,135,464"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,193,134,260,129,257,169,190"/>
+<area shape="rect" id="Node000003" href="$classTheoryLinear.html" title=" " alt="" coords="159,249,296,474"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="230,205,230,249,225,249,225,205"/>
+<area shape="rect" id="Node000004" href="$classTheoryStrings.html" title=" " alt="" coords="321,239,443,484"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="285,192,323,255,318,258,281,195"/>
+</map>

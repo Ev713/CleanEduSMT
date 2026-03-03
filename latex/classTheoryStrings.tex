@@ -1,0 +1,155 @@
+\doxysection{Theory\+Strings Class Reference}
+\hypertarget{classTheoryStrings}{}\label{classTheoryStrings}\index{TheoryStrings@{TheoryStrings}}
+
+
+{\ttfamily \#include $<$Theory\+Strings.\+h$>$}
+
+
+
+Inheritance diagram for Theory\+Strings\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=172pt]{classTheoryStrings__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Theory\+Strings\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=172pt]{classTheoryStrings__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structTheoryStrings_1_1StringTerm}{String\+Term}}
+\item 
+struct \mbox{\hyperlink{structTheoryStrings_1_1WordEquation}{Word\+Equation}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Word}} = std\+::vector$<$ \mbox{\hyperlink{structTheoryStrings_1_1StringTerm}{String\+Term}} $>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classTheoryStrings_a567802a3de462b5d0e9f1dd43f50da9b}{add\+Literal}} (\mbox{\hyperlink{structLiteral}{Literal}} lit) override
+\item 
+Solver\+Result \mbox{\hyperlink{classTheoryStrings_a30e78831ca635c8617a34579ff2b149e}{check}} () override
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ \mbox{\hyperlink{classTheoryStrings_a6b0b44b99bcfa19e15ae683591cfde88}{explain}} () override
+\item 
+void \mbox{\hyperlink{classTheoryStrings_a66d46be628bf7546388c8310468d38a2}{reset}} () override
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ \mbox{\hyperlink{classTheoryStrings_a65533ec63d145a0624e62f0ca824422e}{propagate}} () override
+\item 
+\mbox{\hyperlink{structTheoryAtom}{Theory\+Atom}} \mbox{\hyperlink{classTheoryStrings_a1bd32f75ed29c0c9e59471d1bdeb2c61}{parse\+Atom}} (const std\+::string \&atom\+\_\+str, int var\+\_\+id) override
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structTheoryStrings_1_1WordEquation}{Word\+Equation}} $>$ \mbox{\hyperlink{classTheoryStrings_a5b57f8d2b60f1c7a53f92cda1413636a}{get\+Equations}} () const
+\item 
+void \mbox{\hyperlink{classTheoryStrings_abf6f1961310df856115c1bec1ce036cb}{print\+State}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+String \doxylink{classTheory}{Theory} Solver for word equations. Handles equations like "{}abc"{} + x + "{}d"{} = y + "{}e"{} where + is concatenation, quoted strings are constants, and identifiers are variables. 
+
+\doxysubsection{Member Typedef Documentation}
+\Hypertarget{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}\label{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44} 
+\index{TheoryStrings@{TheoryStrings}!Word@{Word}}
+\index{Word@{Word}!TheoryStrings@{TheoryStrings}}
+\doxysubsubsection{\texorpdfstring{Word}{Word}}
+{\footnotesize\ttfamily using \mbox{\hyperlink{classTheoryStrings_ab928ea1bce0ed6b03568e0b1683b6c44}{Theory\+Strings\+::\+Word}} =  std\+::vector$<$\mbox{\hyperlink{structTheoryStrings_1_1StringTerm}{String\+Term}}$>$}
+
+A Word is a concatenation sequence of String\+Terms. Example\+: "{}abc"{} · x · "{}d"{} is represented as \mbox{[}CONSTANT("{}abc"{}), VARIABLE("{}x"{}), CONSTANT("{}d"{})\mbox{]} 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classTheoryStrings_a567802a3de462b5d0e9f1dd43f50da9b}\label{classTheoryStrings_a567802a3de462b5d0e9f1dd43f50da9b} 
+\index{TheoryStrings@{TheoryStrings}!addLiteral@{addLiteral}}
+\index{addLiteral@{addLiteral}!TheoryStrings@{TheoryStrings}}
+\doxysubsubsection{\texorpdfstring{addLiteral()}{addLiteral()}}
+{\footnotesize\ttfamily void Theory\+Strings\+::add\+Literal (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLiteral}{Literal}}}]{lit }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Adds a theory literal (an atom or its negation) to the current conjunctive fragment to be checked\mbox{[}cite\+: 163\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_addda3640fb867f743fba54e6df102430}{Theory}}.
+
+\Hypertarget{classTheoryStrings_a30e78831ca635c8617a34579ff2b149e}\label{classTheoryStrings_a30e78831ca635c8617a34579ff2b149e} 
+\index{TheoryStrings@{TheoryStrings}!check@{check}}
+\index{check@{check}!TheoryStrings@{TheoryStrings}}
+\doxysubsubsection{\texorpdfstring{check()}{check()}}
+{\footnotesize\ttfamily Solver\+Result Theory\+Strings\+::check (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+The core decision procedure (DP\+\_\+T). Checks if the current conjunction of literals is T-\/satisfiable\mbox{[}cite\+: 17, 28\mbox{]}. Returns SATISFIABLE or UNSATISFIABLE\mbox{[}cite\+: 171\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_aa5fa7953caebeaecd9fe1c83f372d932}{Theory}}.
+
+\Hypertarget{classTheoryStrings_a6b0b44b99bcfa19e15ae683591cfde88}\label{classTheoryStrings_a6b0b44b99bcfa19e15ae683591cfde88} 
+\index{TheoryStrings@{TheoryStrings}!explain@{explain}}
+\index{explain@{explain}!TheoryStrings@{TheoryStrings}}
+\doxysubsubsection{\texorpdfstring{explain()}{explain()}}
+{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ Theory\+Strings\+::explain (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Explanation/\+Conflict Analysis. If \doxylink{classTheoryStrings_a30e78831ca635c8617a34579ff2b149e}{check()} returns UNSATISFIABLE, this returns the \textquotesingle{}unsatisfiable core\textquotesingle{}— the minimal subset of literals that caused the conflict\mbox{[}cite\+: 365, 370\mbox{]}. This is used to build a \textquotesingle{}strong lemma\textquotesingle{} or blocking clause\mbox{[}cite\+: 358, 363\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_a6a4eacb66a12987fa0d03d44495bba26}{Theory}}.
+
+\Hypertarget{classTheoryStrings_a5b57f8d2b60f1c7a53f92cda1413636a}\label{classTheoryStrings_a5b57f8d2b60f1c7a53f92cda1413636a} 
+\index{TheoryStrings@{TheoryStrings}!getEquations@{getEquations}}
+\index{getEquations@{getEquations}!TheoryStrings@{TheoryStrings}}
+\doxysubsubsection{\texorpdfstring{getEquations()}{getEquations()}}
+{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{structTheoryStrings_1_1WordEquation}{Theory\+Strings\+::\+Word\+Equation}} $>$ Theory\+Strings\+::get\+Equations (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+Returns all currently active (asserted positive) word equations. This is what the solver algorithm will operate on. \Hypertarget{classTheoryStrings_a1bd32f75ed29c0c9e59471d1bdeb2c61}\label{classTheoryStrings_a1bd32f75ed29c0c9e59471d1bdeb2c61} 
+\index{TheoryStrings@{TheoryStrings}!parseAtom@{parseAtom}}
+\index{parseAtom@{parseAtom}!TheoryStrings@{TheoryStrings}}
+\doxysubsubsection{\texorpdfstring{parseAtom()}{parseAtom()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTheoryAtom}{Theory\+Atom}} Theory\+Strings\+::parse\+Atom (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{atom\+\_\+str,  }\item[{int}]{var\+\_\+id }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Parse a theory atom from a string representation. Each theory knows how to parse its own formulas\+:
+\begin{DoxyItemize}
+\item Equality\+: "{}x1=x2"{}, "{}!(x1=x2)"{}
+\item Linear\+: "{}2\texorpdfstring{$\ast$}{*}x+3\texorpdfstring{$\ast$}{*}y$>$=5"{}, "{}x-\/y$<$10"{}
+\item Strings\+: "{}a+x+b=y+c+b"{} Returns a \doxylink{structTheoryAtom}{Theory\+Atom} with a variable ID and the formula string. 
+\end{DoxyItemize}
+
+Implements \mbox{\hyperlink{classTheory_ad3ecf8fe19b9c05adcbc09478bf09aff}{Theory}}.
+
+\Hypertarget{classTheoryStrings_abf6f1961310df856115c1bec1ce036cb}\label{classTheoryStrings_abf6f1961310df856115c1bec1ce036cb} 
+\index{TheoryStrings@{TheoryStrings}!printState@{printState}}
+\index{printState@{printState}!TheoryStrings@{TheoryStrings}}
+\doxysubsubsection{\texorpdfstring{printState()}{printState()}}
+{\footnotesize\ttfamily void Theory\+Strings\+::print\+State (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+Debug method to print the current state of active equations. Format\+: "{}abc"{} · x · "{}d"{} = y · "{}e"{} \Hypertarget{classTheoryStrings_a65533ec63d145a0624e62f0ca824422e}\label{classTheoryStrings_a65533ec63d145a0624e62f0ca824422e} 
+\index{TheoryStrings@{TheoryStrings}!propagate@{propagate}}
+\index{propagate@{propagate}!TheoryStrings@{TheoryStrings}}
+\doxysubsubsection{\texorpdfstring{propagate()}{propagate()}}
+{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ Theory\+Strings\+::propagate (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Optional\+: \doxylink{classTheory}{Theory} Propagation. Returns literals that are T-\/implied by the current partial assignment\mbox{[}cite\+: 264, 328\mbox{]}. For example, if (x=y) and (y=z) are set, it might return (x=z)\mbox{[}cite\+: 332\mbox{]}. 
+
+Reimplemented from \mbox{\hyperlink{classTheory_a1c31a50b7fdb0a02e43db29f6a00cd6d}{Theory}}.
+
+\Hypertarget{classTheoryStrings_a66d46be628bf7546388c8310468d38a2}\label{classTheoryStrings_a66d46be628bf7546388c8310468d38a2} 
+\index{TheoryStrings@{TheoryStrings}!reset@{reset}}
+\index{reset@{reset}!TheoryStrings@{TheoryStrings}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}}
+{\footnotesize\ttfamily void Theory\+Strings\+::reset (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Resets the theory solver\textquotesingle{}s internal state (e.\+g., clears the equality graph) to prepare for a new assignment from the SAT solver\mbox{[}cite\+: 166\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_ae4112645cbdbd10a7dfb99fdaa325c67}{Theory}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+Theories/Theory\+Strings.\+h\item 
+Theories/Theory\+Strings.\+cpp\end{DoxyCompactItemize}

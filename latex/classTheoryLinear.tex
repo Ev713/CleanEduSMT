@@ -1,0 +1,121 @@
+\doxysection{Theory\+Linear Class Reference}
+\hypertarget{classTheoryLinear}{}\label{classTheoryLinear}\index{TheoryLinear@{TheoryLinear}}
+
+
+{\ttfamily \#include $<$Theory\+Linear.\+h$>$}
+
+
+
+Inheritance diagram for Theory\+Linear\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=183pt]{classTheoryLinear__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Theory\+Linear\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=183pt]{classTheoryLinear__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classTheoryLinear_a1e320a0d6f9d22d8dd26f4ac2f372b05}{add\+Literal}} (\mbox{\hyperlink{structLiteral}{Literal}} lit) override
+\item 
+Solver\+Result \mbox{\hyperlink{classTheoryLinear_a4f333f9962d147afcac087d755f566a0}{check}} () override
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ \mbox{\hyperlink{classTheoryLinear_af9388e56a40df237baba20d2ddee36dd}{explain}} () override
+\item 
+void \mbox{\hyperlink{classTheoryLinear_a8ffd2700241109a2c63714257c2ef38b}{reset}} () override
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ \mbox{\hyperlink{classTheoryLinear_a2d48af91fd457ef0d5ea2bc881db907c}{propagate}} () override
+\item 
+\mbox{\hyperlink{structTheoryAtom}{Theory\+Atom}} \mbox{\hyperlink{classTheoryLinear_a1ea34e87d0c6ef0f0c03077efeb63670}{parse\+Atom}} (const std\+::string \&atom\+\_\+str, int var\+\_\+id) override
+\item 
+void \mbox{\hyperlink{classTheoryLinear_a100c3e3cbc7fdb9a8f122e168f63a408}{register\+Constraint}} (int var\+\_\+id, const Constraint \&constraint)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{classTheory}{Theory} of Linear Integer/\+Real Arithmetic. Uses Simplex algorithm to check satisfiability of linear inequalities. Example\+: (x1+x2≥5) ∧ (x1≤2) ∧ (x2≤2) is UNSAT. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classTheoryLinear_a1e320a0d6f9d22d8dd26f4ac2f372b05}\label{classTheoryLinear_a1e320a0d6f9d22d8dd26f4ac2f372b05} 
+\index{TheoryLinear@{TheoryLinear}!addLiteral@{addLiteral}}
+\index{addLiteral@{addLiteral}!TheoryLinear@{TheoryLinear}}
+\doxysubsubsection{\texorpdfstring{addLiteral()}{addLiteral()}}
+{\footnotesize\ttfamily void Theory\+Linear\+::add\+Literal (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLiteral}{Literal}}}]{lit }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Adds a theory literal (an atom or its negation) to the current conjunctive fragment to be checked\mbox{[}cite\+: 163\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_addda3640fb867f743fba54e6df102430}{Theory}}.
+
+\Hypertarget{classTheoryLinear_a4f333f9962d147afcac087d755f566a0}\label{classTheoryLinear_a4f333f9962d147afcac087d755f566a0} 
+\index{TheoryLinear@{TheoryLinear}!check@{check}}
+\index{check@{check}!TheoryLinear@{TheoryLinear}}
+\doxysubsubsection{\texorpdfstring{check()}{check()}}
+{\footnotesize\ttfamily Solver\+Result Theory\+Linear\+::check (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+The core decision procedure (DP\+\_\+T). Checks if the current conjunction of literals is T-\/satisfiable\mbox{[}cite\+: 17, 28\mbox{]}. Returns SATISFIABLE or UNSATISFIABLE\mbox{[}cite\+: 171\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_aa5fa7953caebeaecd9fe1c83f372d932}{Theory}}.
+
+\Hypertarget{classTheoryLinear_af9388e56a40df237baba20d2ddee36dd}\label{classTheoryLinear_af9388e56a40df237baba20d2ddee36dd} 
+\index{TheoryLinear@{TheoryLinear}!explain@{explain}}
+\index{explain@{explain}!TheoryLinear@{TheoryLinear}}
+\doxysubsubsection{\texorpdfstring{explain()}{explain()}}
+{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ Theory\+Linear\+::explain (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Explanation/\+Conflict Analysis. If \doxylink{classTheoryLinear_a4f333f9962d147afcac087d755f566a0}{check()} returns UNSATISFIABLE, this returns the \textquotesingle{}unsatisfiable core\textquotesingle{}— the minimal subset of literals that caused the conflict\mbox{[}cite\+: 365, 370\mbox{]}. This is used to build a \textquotesingle{}strong lemma\textquotesingle{} or blocking clause\mbox{[}cite\+: 358, 363\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_a6a4eacb66a12987fa0d03d44495bba26}{Theory}}.
+
+\Hypertarget{classTheoryLinear_a1ea34e87d0c6ef0f0c03077efeb63670}\label{classTheoryLinear_a1ea34e87d0c6ef0f0c03077efeb63670} 
+\index{TheoryLinear@{TheoryLinear}!parseAtom@{parseAtom}}
+\index{parseAtom@{parseAtom}!TheoryLinear@{TheoryLinear}}
+\doxysubsubsection{\texorpdfstring{parseAtom()}{parseAtom()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTheoryAtom}{Theory\+Atom}} Theory\+Linear\+::parse\+Atom (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{atom\+\_\+str,  }\item[{int}]{var\+\_\+id }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Parse a linear constraint atom from string. Examples\+: "{}5x1+3x2$>$5x3+1"{}, "{}x1-\/2x2$<$=7"{} 
+
+Implements \mbox{\hyperlink{classTheory_ad3ecf8fe19b9c05adcbc09478bf09aff}{Theory}}.
+
+\Hypertarget{classTheoryLinear_a2d48af91fd457ef0d5ea2bc881db907c}\label{classTheoryLinear_a2d48af91fd457ef0d5ea2bc881db907c} 
+\index{TheoryLinear@{TheoryLinear}!propagate@{propagate}}
+\index{propagate@{propagate}!TheoryLinear@{TheoryLinear}}
+\doxysubsubsection{\texorpdfstring{propagate()}{propagate()}}
+{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ Theory\+Linear\+::propagate (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Optional\+: \doxylink{classTheory}{Theory} Propagation. Returns literals that are T-\/implied by the current partial assignment\mbox{[}cite\+: 264, 328\mbox{]}. For example, if (x=y) and (y=z) are set, it might return (x=z)\mbox{[}cite\+: 332\mbox{]}. 
+
+Reimplemented from \mbox{\hyperlink{classTheory_a1c31a50b7fdb0a02e43db29f6a00cd6d}{Theory}}.
+
+\Hypertarget{classTheoryLinear_a100c3e3cbc7fdb9a8f122e168f63a408}\label{classTheoryLinear_a100c3e3cbc7fdb9a8f122e168f63a408} 
+\index{TheoryLinear@{TheoryLinear}!registerConstraint@{registerConstraint}}
+\index{registerConstraint@{registerConstraint}!TheoryLinear@{TheoryLinear}}
+\doxysubsubsection{\texorpdfstring{registerConstraint()}{registerConstraint()}}
+{\footnotesize\ttfamily void Theory\+Linear\+::register\+Constraint (\begin{DoxyParamCaption}\item[{int}]{var\+\_\+id,  }\item[{const Constraint \&}]{constraint }\end{DoxyParamCaption})}
+
+Register a linear constraint for a boolean variable. \Hypertarget{classTheoryLinear_a8ffd2700241109a2c63714257c2ef38b}\label{classTheoryLinear_a8ffd2700241109a2c63714257c2ef38b} 
+\index{TheoryLinear@{TheoryLinear}!reset@{reset}}
+\index{reset@{reset}!TheoryLinear@{TheoryLinear}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}}
+{\footnotesize\ttfamily void Theory\+Linear\+::reset (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Resets the theory solver\textquotesingle{}s internal state (e.\+g., clears the equality graph) to prepare for a new assignment from the SAT solver\mbox{[}cite\+: 166\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_ae4112645cbdbd10a7dfb99fdaa325c67}{Theory}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+Theories/Theory\+Linear.\+h\item 
+Theories/Theory\+Linear.\+cpp\end{DoxyCompactItemize}

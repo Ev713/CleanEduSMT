@@ -1,0 +1,114 @@
+\doxysection{Theory\+Equality Class Reference}
+\hypertarget{classTheoryEquality}{}\label{classTheoryEquality}\index{TheoryEquality@{TheoryEquality}}
+
+
+{\ttfamily \#include $<$Theory\+Equality.\+h$>$}
+
+
+
+Inheritance diagram for Theory\+Equality\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=177pt]{classTheoryEquality__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Theory\+Equality\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=177pt]{classTheoryEquality__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classTheoryEquality_a1fad27dc29575ec7b39e792dd7314938}{add\+Literal}} (\mbox{\hyperlink{structLiteral}{Literal}} lit) override
+\item 
+Solver\+Result \mbox{\hyperlink{classTheoryEquality_a7d7a516da7c0ff65688606c13f83350b}{check}} () override
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ \mbox{\hyperlink{classTheoryEquality_ad7ae223bdabbd8ca9eee3b3cebfd9c39}{explain}} () override
+\item 
+void \mbox{\hyperlink{classTheoryEquality_a34dcd76b6d7f69e468b2ab1b8b2d130f}{reset}} () override
+\item 
+\mbox{\hyperlink{structTheoryAtom}{Theory\+Atom}} \mbox{\hyperlink{classTheoryEquality_a1781826b162865dc1e7f7717c1d0f940}{parse\+Atom}} (const std\+::string \&atom\+\_\+str, int var\+\_\+id) override
+\item 
+void \mbox{\hyperlink{classTheoryEquality_a8da20fb9fe0854e524e85fca360ed5eb}{register\+Equality}} (int var\+\_\+id, const std\+::string \&term1, const std\+::string \&term2)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classTheory}{Theory}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ \mbox{\hyperlink{classTheory_a1c31a50b7fdb0a02e43db29f6a00cd6d}{propagate}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{classTheory}{Theory} of Equality with Uninterpreted Functions (EUF). Uses Union-\/\+Find (with path compression) to maintain equivalence classes. Example\+: (x1=x2) ∧ (x2=x3) ∧ ¬(x1=x3) is UNSAT. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classTheoryEquality_a1fad27dc29575ec7b39e792dd7314938}\label{classTheoryEquality_a1fad27dc29575ec7b39e792dd7314938} 
+\index{TheoryEquality@{TheoryEquality}!addLiteral@{addLiteral}}
+\index{addLiteral@{addLiteral}!TheoryEquality@{TheoryEquality}}
+\doxysubsubsection{\texorpdfstring{addLiteral()}{addLiteral()}}
+{\footnotesize\ttfamily void Theory\+Equality\+::add\+Literal (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLiteral}{Literal}}}]{lit }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Adds a theory literal (an atom or its negation) to the current conjunctive fragment to be checked\mbox{[}cite\+: 163\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_addda3640fb867f743fba54e6df102430}{Theory}}.
+
+\Hypertarget{classTheoryEquality_a7d7a516da7c0ff65688606c13f83350b}\label{classTheoryEquality_a7d7a516da7c0ff65688606c13f83350b} 
+\index{TheoryEquality@{TheoryEquality}!check@{check}}
+\index{check@{check}!TheoryEquality@{TheoryEquality}}
+\doxysubsubsection{\texorpdfstring{check()}{check()}}
+{\footnotesize\ttfamily Solver\+Result Theory\+Equality\+::check (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+The core decision procedure (DP\+\_\+T). Checks if the current conjunction of literals is T-\/satisfiable\mbox{[}cite\+: 17, 28\mbox{]}. Returns SATISFIABLE or UNSATISFIABLE\mbox{[}cite\+: 171\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_aa5fa7953caebeaecd9fe1c83f372d932}{Theory}}.
+
+\Hypertarget{classTheoryEquality_ad7ae223bdabbd8ca9eee3b3cebfd9c39}\label{classTheoryEquality_ad7ae223bdabbd8ca9eee3b3cebfd9c39} 
+\index{TheoryEquality@{TheoryEquality}!explain@{explain}}
+\index{explain@{explain}!TheoryEquality@{TheoryEquality}}
+\doxysubsubsection{\texorpdfstring{explain()}{explain()}}
+{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{structLiteral}{Literal}} $>$ Theory\+Equality\+::explain (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Explanation/\+Conflict Analysis. If \doxylink{classTheoryEquality_a7d7a516da7c0ff65688606c13f83350b}{check()} returns UNSATISFIABLE, this returns the \textquotesingle{}unsatisfiable core\textquotesingle{}— the minimal subset of literals that caused the conflict\mbox{[}cite\+: 365, 370\mbox{]}. This is used to build a \textquotesingle{}strong lemma\textquotesingle{} or blocking clause\mbox{[}cite\+: 358, 363\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_a6a4eacb66a12987fa0d03d44495bba26}{Theory}}.
+
+\Hypertarget{classTheoryEquality_a1781826b162865dc1e7f7717c1d0f940}\label{classTheoryEquality_a1781826b162865dc1e7f7717c1d0f940} 
+\index{TheoryEquality@{TheoryEquality}!parseAtom@{parseAtom}}
+\index{parseAtom@{parseAtom}!TheoryEquality@{TheoryEquality}}
+\doxysubsubsection{\texorpdfstring{parseAtom()}{parseAtom()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTheoryAtom}{Theory\+Atom}} Theory\+Equality\+::parse\+Atom (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{atom\+\_\+str,  }\item[{int}]{var\+\_\+id }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Parse an equality atom from string format. Examples\+: "{}x1=x2"{}, "{}!(a=b)"{} 
+
+Implements \mbox{\hyperlink{classTheory_ad3ecf8fe19b9c05adcbc09478bf09aff}{Theory}}.
+
+\Hypertarget{classTheoryEquality_a8da20fb9fe0854e524e85fca360ed5eb}\label{classTheoryEquality_a8da20fb9fe0854e524e85fca360ed5eb} 
+\index{TheoryEquality@{TheoryEquality}!registerEquality@{registerEquality}}
+\index{registerEquality@{registerEquality}!TheoryEquality@{TheoryEquality}}
+\doxysubsubsection{\texorpdfstring{registerEquality()}{registerEquality()}}
+{\footnotesize\ttfamily void Theory\+Equality\+::register\+Equality (\begin{DoxyParamCaption}\item[{int}]{var\+\_\+id,  }\item[{const std\+::string \&}]{term1,  }\item[{const std\+::string \&}]{term2 }\end{DoxyParamCaption})}
+
+Register an equality for a given variable ID. This is called during initialization to map boolean variables to equalities. \Hypertarget{classTheoryEquality_a34dcd76b6d7f69e468b2ab1b8b2d130f}\label{classTheoryEquality_a34dcd76b6d7f69e468b2ab1b8b2d130f} 
+\index{TheoryEquality@{TheoryEquality}!reset@{reset}}
+\index{reset@{reset}!TheoryEquality@{TheoryEquality}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}}
+{\footnotesize\ttfamily void Theory\+Equality\+::reset (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+Resets the theory solver\textquotesingle{}s internal state (e.\+g., clears the equality graph) to prepare for a new assignment from the SAT solver\mbox{[}cite\+: 166\mbox{]}. 
+
+Implements \mbox{\hyperlink{classTheory_ae4112645cbdbd10a7dfb99fdaa325c67}{Theory}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+Theories/Theory\+Equality.\+h\item 
+Theories/Theory\+Equality.\+cpp\end{DoxyCompactItemize}
